@@ -2,14 +2,94 @@
 
 The library uses atomic fast paths and condition variables for parking. Its
 production source contains no channels, runtime `linkname` calls, or unsafe
-pointer conversions. `unsafe.Sizeof` is used only for cache-line padding. Public
-method signatures are preserved, including value copies of `TryMutex` sharing
-one underlying lock.
+pointer conversions. It uses `unsafe.Sizeof` for cache-line padding and
+`unsafe.StringData` to recognize repeated uses of the same string. Value
+copies of `TryMutex` share one underlying lock.
 
-Two optimization rounds are recorded here. Round 2 replaced the original
-channel-based implementation. Round 3, the current code, added context-aware
-acquisition, made `NamedMutex` discard unlocked names, and replaced the lock
-core. Each round is measured against the code it replaced.
+Round 2 replaced the original channel-based implementation. Round 3 added
+context-aware acquisition, made `NamedMutex` discard unlocked names, and
+replaced the lock core. The Go 1.27.4 measurements cover subsequent changes
+to named locks, timed acquisition, and the control wait group.
+
+## Timed acquisition and ControlWaitGroup on Go 1.27.4
+
+`TryMutex.TryLockTimeout` uses the read-only failure path of `TryLock` for a
+non-positive timeout. For positive timeouts, the lock core checks the remaining
+budget again under the wait-queue mutex. A caller whose budget expired getting
+there can return before allocating a timer. Both `TryMutex` and `Semaphore` use
+this path.
+
+`ControlWaitGroup.Waiting` can return zero from the existing queue flag. When
+there are queued submitters it still reads the count under the queue lock.
+When only `Wait` callers are parked, all but the last running task can record
+completion with a compare-and-swap. The last task wakes the waiters.
+
+The baseline includes the preceding named-lock optimizations. Both Go 1.27.4
+builds ran the same benchmarks on an Apple M3 Max in 12 alternating rounds at
+GOMAXPROCS 1 and 8, with 150 ms per case. The suite includes `OnceMutex`,
+`SyncFlag`, and standard mutex controls. Parallel ns/op measures aggregate
+throughput. [Baseline](results/primitives-go1.27.4-arm64/base.txt),
+[optimized](results/primitives-go1.27.4-arm64/new.txt),
+[benchstat](results/primitives-go1.27.4-arm64/comparison.txt),
+[builds](results/primitives-go1.27.4-arm64/environment.txt),
+[host load](results/primitives-go1.27.4-arm64/load.txt).
+
+| Workload | GOMAXPROCS | Previous median | New median | Time saved |
+| --- | ---: | ---: | ---: | ---: |
+| Held `TryMutex`, zero-timeout probes | 1 | 12.94 ns | 1.97 ns | 85% |
+| Held `TryMutex`, 1 ns timeout | 1 | 265.0 ns | 136.8 ns | 48% |
+| Full capacity-8 `Semaphore`, 1 ns timeout | 1 | 251.6 ns | 147.5 ns | 41% |
+| `ControlWaitGroup.Waiting`, empty queue | 1 | 2.44 ns | 0.81 ns | 67% |
+| Eight goroutines polling `Waiting`, empty queue | 8 | 104.2 ns | 0.106 ns | 99.9% |
+| Launch and wait for 64 tasks | 8 | 15.11 µs | 14.54 µs | 3.8% |
+
+Ordinary semaphore acquisition was within run-to-run variation at all three
+capacities. A parked `TryMutex` wait with a 10 µs timeout also showed little
+change at 1 P (14.98 to 14.95 µs). Completed `OnceMutex.Lock` and
+`SyncFlag.IsSet` each took about 1.9 ns at 1 P in both builds. Benchstat found
+no statistically significant increases in ns/op across the 72 comparisons.
+
+## Named locks on Go 1.27.4
+
+`NamedMutex` and `NamedOnceMutex` compare the first string key's length and
+data address before inspecting its bytes. Separately allocated strings still
+compare by value. `NamedOnceMutex` records a key as active when its first
+caller arrives and allocates a completion mutex only when a second caller
+joins. All followers of that operation share the same completion mutex.
+
+An Apple M3 Max ran commit `4546563` and the working tree on Go 1.27.4 in
+12 alternating rounds. Each build ran for 200 ms per benchmark at GOMAXPROCS
+1 and 8. A system backup was active at the start. The samples include
+uncontended and parallel `sync.Mutex` controls for both builds.
+[Raw baseline](results/named-go1.27.4-arm64/base.txt),
+[raw optimized](results/named-go1.27.4-arm64/new.txt),
+[benchstat](results/named-go1.27.4-arm64/comparison.txt),
+[host load](results/named-go1.27.4-arm64/load.txt).
+
+| Workload | GOMAXPROCS | Previous median | New median | Time saved |
+| --- | ---: | ---: | ---: | ---: |
+| `NamedMutex`, same short string | 1 | 8.51 ns | 4.66 ns | 45% |
+| `NamedMutex`, same 1 KiB string | 1 | 5.25 ns | 4.09 ns | 22% |
+| `NamedOnceMutex`, 256 distinct active keys per batch | 1 | 18.94 µs | 14.32 µs | 24% |
+| `NamedOnceMutex`, parallel calls sharing a key | 8 | 42.62 ns | 31.22 ns | 27% |
+
+All four workloads took less time in each of the 12 paired rounds. The
+256-key batch went from 192 to 0 reported allocations per batch, with
+amortized memory falling from 4,610 to 1 byte. In the parallel same-key
+benchmark, the share of calls that led an operation rose from 97.36% to
+98.24%. Its ns/op measures aggregate throughput across leaders and followers.
+
+The 1-P uncontended `sync.Mutex` control moved from 2.53 to 2.54 ns/op and
+the 8-P contended control from 113.2 to 111.0 ns/op. Both differences were
+within run-to-run variation. The `NamedMutex` cases with unique names or
+1,024 rotating names also showed no statistically significant change.
+
+```sh
+suite='^Benchmark(NamedMutex|NamedOnceMutex|Construction|Context|StandardMutex)$'
+cases='(LongKey.*|HotKey|ManyKeys|UniqueNames|Create1024|Uncontended|Contended|IndependentKeys|SameKeyParallel|Active256|NamedOnceFirstKey|NamedMutexFirstKey|NamedMutex)$'
+GOTOOLCHAIN=go1.27.4 ./benchmarks/compare-revisions.sh 4546563 benchmarks/results/local 12 "$suite/$cases" 1,8 200ms
+benchstat benchmarks/results/local/base.txt benchmarks/results/local/new.txt
+```
 
 ## Round 3 results
 
@@ -274,7 +354,7 @@ allocations, acquisition latency, handwritten assembly, and optional spinning.
 To repeat that suite on native Linux AMD64:
 
 ```sh
-./benchmarks/compare-linux-amd64.sh benchmarks/results/local-amd64
+GOTOOLCHAIN=go1.27.1 ./benchmarks/compare-linux-amd64.sh benchmarks/results/local-amd64
 ```
 
 Final raw throughput/allocation results are in

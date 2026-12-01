@@ -1,0 +1,672 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background         	43361083	         4.784 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background  	68084294	         3.421 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable         	35880253	         6.587 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable  	48128743	         5.037 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32                  	57442034	         4.091 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128                 	58181817	         4.080 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024                	58782108	         4.098 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy           	 7601541	        32.32 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix        	 1802970	       133.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey                     	51056127	         4.636 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel            	57589062	         4.118 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys            	58525879	         4.145 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys                   	 7794442	        32.47 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames                	 4939609	        51.75 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024                 	    5578	     46000 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended            	17195569	        14.62 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel        	17489629	        13.58 ns/op	         1.000 leaders/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys        	20279190	        11.67 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256              	   16620	     14441 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey       	 4240344	        57.91 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey        	 4297513	        55.38 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended             	90081636	         2.526 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended               	92534578	         2.623 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background-8         	47943666	         4.790 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background-8  	51559768	         4.460 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable-8         	36835238	         6.695 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable-8  	31020776	         7.781 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32-8                  	58430895	         4.304 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128-8                 	54878566	         4.354 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024-8                	54048976	         4.262 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy-8           	 7585773	        31.64 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix-8        	 1794690	       133.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey-8                     	51244635	         4.658 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel-8            	44044778	         5.288 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys-8            	129679376	         1.852 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys-8                   	 7519551	        31.65 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames-8                	 5107387	        47.42 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024-8                 	    6128	     38653 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended-8            	16587950	        14.35 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel-8        	 7515872	        31.27 ns/op	         0.9824 leaders/op	       1 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys-8        	99372050	         2.311 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256-8              	   16579	     14370 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey-8       	 4625205	        52.01 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey-8        	 4785495	        49.58 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended-8             	92847816	         2.504 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8               	 1972503	       116.8 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background         	52013721	         4.666 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background  	70283329	         3.443 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable         	36922843	         6.719 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable  	49734489	         4.899 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32                  	59161269	         4.129 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128                 	58410745	         4.090 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024                	59548429	         4.169 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy           	 7580862	        31.51 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix        	 1798951	       133.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey                     	52062148	         4.625 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel            	58066262	         4.191 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys            	52910052	         4.101 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys                   	 7343518	        33.19 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames                	 4909698	        50.72 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024                 	    5562	     45348 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended            	14445610	        14.64 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel        	17849893	        13.58 ns/op	         1.000 leaders/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys        	20547358	        11.67 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256              	   16802	     14250 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey       	 3962302	        58.09 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey        	 4385016	        55.73 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended             	92467731	         2.420 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended               	92646206	         2.614 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background-8         	51992120	         4.715 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background-8  	54571809	         4.427 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable-8         	34993502	         6.598 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable-8  	29059939	         7.720 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32-8                  	57406530	         4.096 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128-8                 	59097535	         4.230 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024-8                	50385331	         4.200 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy-8           	 7593644	        31.57 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix-8        	 1806910	       132.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey-8                     	52442302	         4.648 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel-8            	42617737	         5.307 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys-8            	129621418	         1.859 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys-8                   	 7572500	        31.52 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames-8                	 5145382	        47.66 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024-8                 	    6280	     38751 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended-8            	16897540	        14.31 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel-8        	 7652664	        30.02 ns/op	         0.9849 leaders/op	       1 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys-8        	94559517	         2.312 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256-8              	   16688	     14351 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey-8       	 4653804	        50.91 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey-8        	 5034951	        48.57 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended-8             	88105726	         2.617 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8               	 2037764	       113.7 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background         	52207018	         4.936 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background  	61868298	         3.763 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable         	32927641	         6.824 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable  	47784967	         4.927 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32                  	59353300	         4.081 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128                 	58537770	         4.189 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024                	57135496	         4.086 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy           	 7579485	        31.96 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix        	 1762742	       134.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey                     	52182896	         4.730 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel            	58872820	         4.147 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys            	60044402	         4.318 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys                   	 7690222	        32.06 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames                	 4873261	        53.38 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024                 	    5901	     45496 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended            	14823964	        15.84 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel        	16871505	        14.46 ns/op	         1.000 leaders/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys        	19472023	        12.32 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256              	   16911	     14094 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey       	 4181481	        56.56 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey        	 4373841	        55.39 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended             	88217714	         2.568 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended               	90623010	         2.625 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background-8         	51345596	         4.724 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background-8  	51668004	         4.432 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable-8         	35885386	         6.584 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable-8  	30075342	         7.879 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32-8                  	55339921	         4.237 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128-8                 	58959613	         4.105 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024-8                	59620530	         4.095 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy-8           	 7576743	        32.32 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix-8        	 1760916	       135.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey-8                     	51831184	         4.659 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel-8            	42458780	         5.456 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys-8            	124901715	         1.907 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys-8                   	 7249459	        33.95 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames-8                	 4843982	        49.42 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024-8                 	    6308	     41496 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended-8            	16510164	        14.37 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel-8        	 7551404	        31.52 ns/op	         0.9821 leaders/op	       1 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys-8        	71936149	         2.988 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256-8              	   16656	     14601 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey-8       	 4236091	        53.59 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey-8        	 4773174	        50.41 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended-8             	89776948	         2.400 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8               	 2256234	       110.4 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background         	49855024	         4.650 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background  	70668776	         3.441 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable         	35873098	         6.581 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable  	49187887	         5.033 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32                  	54492298	         4.408 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128                 	55564134	         4.418 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024                	58790502	         4.114 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy           	 7553384	        31.95 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix        	 1766095	       134.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey                     	52273345	         4.631 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel            	56613787	         4.126 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys            	59062383	         4.086 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys                   	 7067596	        33.54 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames                	 4860705	        52.44 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024                 	    5491	     45519 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended            	16784780	        14.33 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel        	17794858	        13.94 ns/op	         1.000 leaders/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys        	20517933	        11.76 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256              	   15225	     15906 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey       	 3658261	        61.75 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey        	 4077878	        57.35 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended             	92948211	         2.581 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended               	82096891	         2.758 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background-8         	48052462	         4.707 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background-8  	50681924	         4.494 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable-8         	36496576	         6.705 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable-8  	31341138	         7.660 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32-8                  	59442723	         4.122 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128-8                 	58621772	         4.094 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024-8                	58442150	         4.157 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy-8           	 7296236	        31.79 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix-8        	 1804407	       133.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey-8                     	52179584	         4.635 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel-8            	43761010	         5.375 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys-8            	117346929	         2.030 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys-8                   	 7586713	        31.57 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames-8                	 4977656	        46.88 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024-8                 	    6140	     40049 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended-8            	16756948	        14.35 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel-8        	 7795075	        31.18 ns/op	         0.9824 leaders/op	       1 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys-8        	72908616	         2.976 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256-8              	   16561	     14602 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey-8       	 4704840	        50.82 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey-8        	 4925425	        48.81 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended-8             	91215734	         2.565 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8               	 2186271	       114.6 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background         	47841328	         4.664 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background  	70356307	         3.433 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable         	36737973	         6.710 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable  	49950132	         4.893 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32                  	58851771	         4.104 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128                 	58725178	         4.092 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024                	58130155	         4.176 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy           	 7639368	        31.52 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix        	 1807105	       132.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey                     	52427502	         4.685 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel            	58278355	         4.202 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys            	57224606	         4.054 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys                   	 7468598	        32.03 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames                	 4710380	        53.21 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024                 	    5552	     46302 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended            	16897987	        14.32 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel        	17380231	        13.70 ns/op	         1.000 leaders/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys        	20421692	        11.81 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256              	   16707	     14587 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey       	 4140214	        56.98 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey        	 4267304	        56.29 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended             	93812589	         2.584 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended               	92829859	         2.675 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background-8         	49462017	         4.799 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background-8  	53963919	         4.416 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable-8         	36895881	         6.565 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable-8  	31559740	         7.607 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32-8                  	57895846	         4.191 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128-8                 	59244630	         4.089 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024-8                	57379657	         4.111 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy-8           	 7558212	        31.62 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix-8        	 1795044	       135.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey-8                     	51843309	         4.641 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel-8            	41348712	         5.304 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys-8            	100000000	         2.042 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys-8                   	 7737660	        31.89 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames-8                	 4774567	        47.71 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024-8                 	    6356	     39120 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended-8            	16934102	        14.36 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel-8        	 7536366	        31.25 ns/op	         0.9822 leaders/op	       1 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys-8        	71264196	         3.225 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256-8              	   16722	     14333 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey-8       	 4570172	        51.73 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey-8        	 4881864	        49.39 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended-8             	89967667	         2.603 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8               	 2235980	       109.6 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background         	53781512	         4.761 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background  	68515147	         3.461 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable         	34196149	         6.631 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable  	50426343	         4.887 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32                  	58686880	         4.087 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128                 	58436216	         4.100 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024                	58572300	         4.193 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy           	 7610590	        31.72 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix        	 1797285	       133.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey                     	52197560	         4.701 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel            	55966350	         4.256 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys            	58857790	         4.042 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys                   	 7734834	        32.62 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames                	 4965889	        51.63 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024                 	    5994	     46006 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended            	17117638	        14.18 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel        	17822938	        13.58 ns/op	         1.000 leaders/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys        	20386710	        11.71 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256              	   16408	     14429 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey       	 4209799	        56.67 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey        	 4341039	        54.95 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended             	95853037	         2.527 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended               	90057669	         2.681 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background-8         	51026287	         4.844 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background-8  	57249627	         4.310 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable-8         	34457796	         6.689 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable-8  	30835779	         7.776 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32-8                  	56871471	         4.309 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128-8                 	52556661	         4.169 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024-8                	58394160	         4.194 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy-8           	 7224517	        32.21 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix-8        	 1784187	       136.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey-8                     	50117023	         4.868 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel-8            	44571348	         5.119 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys-8            	98493541	         2.047 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys-8                   	 7334785	        32.18 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames-8                	 5134788	        47.44 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024-8                 	    6325	     39853 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended-8            	16104364	        14.69 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel-8        	 7768812	        28.36 ns/op	         0.9843 leaders/op	       1 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys-8        	98618316	         2.326 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256-8              	   16255	     14694 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey-8       	 4494907	        54.59 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey-8        	 4603138	        52.09 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended-8             	92904711	         2.577 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8               	 2152544	       111.5 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background         	48952537	         4.800 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background  	69101197	         3.424 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable         	37080428	         6.763 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable  	44158233	         5.179 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32                  	55000142	         4.253 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128                 	59059971	         4.116 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024                	56793522	         4.154 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy           	 7563750	        31.64 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix        	 1782340	       136.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey                     	50574228	         4.670 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel            	58832541	         4.188 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys            	59147900	         4.210 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys                   	 7426699	        33.05 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames                	 4416554	        54.41 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024                 	    5810	     46761 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended            	16532768	        14.52 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel        	17160374	        13.96 ns/op	         1.000 leaders/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys        	19790958	        11.85 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256              	   16641	     14437 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey       	 4114267	        60.38 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey        	 4214589	        56.44 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended             	86736537	         2.590 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended               	92053941	         2.628 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background-8         	50336013	         4.736 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background-8  	58197690	         4.403 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable-8         	36360192	         6.622 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable-8  	31042342	         7.506 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32-8                  	56875959	         4.099 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128-8                 	57189384	         4.092 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024-8                	57433442	         4.090 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy-8           	 7560156	        32.25 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix-8        	 1807723	       133.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey-8                     	50527197	         4.637 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel-8            	48426560	         5.297 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys-8            	129540087	         1.850 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys-8                   	 7395717	        31.68 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames-8                	 5142228	        46.45 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024-8                 	    6250	     38801 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended-8            	15059334	        14.72 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel-8        	 7772355	        31.73 ns/op	         0.9818 leaders/op	       1 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys-8        	50014326	         4.488 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256-8              	   16652	     14404 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey-8       	 4380498	        53.03 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey-8        	 4716780	        50.78 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended-8             	92084846	         2.383 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8               	 2212090	       108.4 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background         	48004003	         4.776 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background  	69790264	         3.430 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable         	36894928	         6.571 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable  	48785028	         4.914 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32                  	59302572	         4.187 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128                 	59108451	         4.086 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024                	59612517	         4.082 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy           	 7550552	        31.65 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix        	 1727598	       136.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey                     	52471918	         4.646 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel            	58531231	         4.122 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys            	59338009	         4.142 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys                   	 7697847	        33.15 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames                	 4881471	        53.44 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024                 	    5542	     45139 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended            	17221377	        14.17 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel        	17854153	        13.82 ns/op	         1.000 leaders/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys        	20115313	        11.69 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256              	   17079	     14030 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey       	 4221678	        56.59 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey        	 4392362	        56.62 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended             	92331378	         2.418 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended               	88446655	         2.623 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background-8         	48814796	         4.713 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background-8  	52568173	         4.453 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable-8         	36069657	         6.579 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable-8  	30038640	         7.430 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32-8                  	59149124	         4.094 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128-8                 	59080558	         4.094 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024-8                	58583608	         4.102 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy-8           	 7607857	        32.08 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix-8        	 1805866	       133.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey-8                     	51653625	         4.634 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel-8            	44906674	         5.359 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys-8            	129148908	         1.848 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys-8                   	 7705819	        31.71 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames-8                	 5165668	        46.59 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024-8                 	    6249	     39598 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended-8            	16780185	        14.26 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel-8        	 7476024	        32.26 ns/op	         0.9816 leaders/op	       1 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys-8        	99166750	         2.304 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256-8              	   16705	     14688 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey-8       	 4376154	        52.11 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey-8        	 4701418	        50.38 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended-8             	95054210	         2.489 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8               	 2158508	       112.0 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background         	52258173	         4.669 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background  	68042485	         3.503 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable         	35876670	         6.572 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable  	48979171	         4.881 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32                  	58655211	         4.090 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128                 	59505361	         4.171 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024                	57574086	         4.088 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy           	 7602715	        31.54 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix        	 1810654	       132.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey                     	50702889	         4.790 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel            	56049111	         4.127 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys            	59463592	         4.041 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys                   	 7788414	        32.09 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames                	 4824273	        52.47 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024                 	    5268	     45976 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended            	16946408	        14.33 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel        	17810594	        13.55 ns/op	         1.000 leaders/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys        	20757878	        11.87 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256              	   16618	     14305 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey       	 4220002	        56.26 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey        	 4321125	        54.92 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended             	92622358	         2.577 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended               	89887640	         2.678 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background-8         	47686460	         4.777 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background-8  	51040296	         4.384 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable-8         	36040770	         6.567 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable-8  	30425638	         7.880 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32-8                  	58499730	         4.187 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128-8                 	58490220	         4.092 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024-8                	56697376	         4.088 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy-8           	 7639509	        31.55 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix-8        	 1798858	       135.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey-8                     	50835340	         4.629 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel-8            	44263773	         5.344 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys-8            	107760550	         2.243 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys-8                   	 6867853	        32.80 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames-8                	 5106337	        46.96 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024-8                 	    6591	     38998 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended-8            	16884859	        14.35 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel-8        	 7519405	        32.25 ns/op	         0.9817 leaders/op	       1 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys-8        	99125751	         2.294 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256-8              	   16956	     14107 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey-8       	 4696818	        51.06 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey-8        	 4912206	        50.57 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended-8             	89797942	         2.493 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8               	 2232688	       105.7 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background         	49186203	         4.749 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background  	70253332	         3.501 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable         	37084250	         6.574 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable  	48721486	         4.910 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32                  	58695248	         4.092 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128                 	58481312	         4.153 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024                	57315704	         4.087 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy           	 7605867	        31.52 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix        	 1806625	       133.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey                     	52220740	         4.716 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel            	58758117	         4.128 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys            	57369945	         4.073 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys                   	 7709470	        32.72 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames                	 5010259	        53.43 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024                 	    5742	     45075 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended            	16626782	        14.30 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel        	17499247	        13.56 ns/op	         1.000 leaders/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys        	20778096	        11.90 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256              	   16675	     14333 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey       	 4272638	        56.20 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey        	 4348705	        55.36 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended             	91470664	         2.529 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended               	90313262	         2.611 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background-8         	49351408	         4.739 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background-8  	53634783	         4.388 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable-8         	35736886	         6.564 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable-8  	29417020	         7.801 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32-8                  	58801910	         4.195 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128-8                 	57040428	         4.082 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024-8                	58112547	         4.087 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy-8           	 7555821	        31.55 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix-8        	 1751077	       135.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey-8                     	51043021	         4.641 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel-8            	45154507	         5.429 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys-8            	100000000	         2.025 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys-8                   	 7593024	        32.64 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames-8                	 5190840	        46.46 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024-8                 	    6429	     38337 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended-8            	16804418	        14.28 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel-8        	 7527876	        30.91 ns/op	         0.9835 leaders/op	       1 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys-8        	98002503	         2.302 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256-8              	   17002	     14083 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey-8       	 4623219	        52.28 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey-8        	 4772031	        51.05 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended-8             	100000000	         2.536 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8               	 2199332	       108.0 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background         	48261004	         4.681 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background  	69650169	         3.443 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable         	36999208	         6.558 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable  	50639588	         4.884 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32                  	57706761	         4.169 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128                 	59147900	         4.084 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024                	59227582	         4.079 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy           	 7599967	        31.51 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix        	 1805948	       135.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey                     	51021763	         4.634 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel            	57220635	         4.107 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys            	59140612	         4.064 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys                   	 7528918	        32.80 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames                	 4806716	        52.43 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024                 	    5752	     45844 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended            	16913368	        14.31 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel        	17925663	        13.85 ns/op	         1.000 leaders/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys        	20221879	        11.71 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256              	   16848	     14213 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey       	 4242181	        56.17 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey        	 4257228	        56.54 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended             	100000000	         2.358 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended               	92964702	         2.630 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background-8         	53708288	         4.675 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background-8  	53598346	         4.440 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable-8         	35860587	         6.576 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable-8  	28503000	         7.517 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32-8                  	59190451	         4.097 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128-8                 	58774910	         4.088 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024-8                	58904132	         4.092 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy-8           	 7549177	        32.25 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix-8        	 1807377	       132.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey-8                     	52600813	         4.632 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel-8            	44657044	         5.346 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys-8            	129368691	         1.848 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys-8                   	 7488220	        31.73 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames-8                	 5163866	        46.60 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024-8                 	    6482	     38471 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended-8            	14905172	        14.38 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel-8        	 7707582	        30.81 ns/op	         0.9834 leaders/op	       1 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys-8        	99356582	         2.311 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256-8              	   16987	     14126 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey-8       	 4556752	        52.08 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey-8        	 4823570	        49.27 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended-8             	90637315	         2.528 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8               	 2145814	       110.5 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background         	45400090	         4.704 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background  	68716222	         3.442 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable         	36804876	         6.559 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable  	47486358	         4.930 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32                  	58017722	         4.162 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128                 	57644390	         4.088 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024                	58900518	         4.086 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy           	 7638264	        31.59 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix        	 1748281	       135.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey                     	52730343	         4.634 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel            	57718904	         4.121 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys            	59375326	         4.028 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys                   	 7662956	        33.08 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames                	 4926836	        51.41 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024                 	    5755	     45035 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended            	16790162	        14.31 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel        	17434468	        13.82 ns/op	         1.000 leaders/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys        	20793698	        11.88 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256              	   16735	     14290 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey       	 4233367	        56.23 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey        	 4283326	        56.92 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended             	93289927	         2.553 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended               	93131547	         2.626 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkContext/NamedMutex/Background-8         	52351737	         4.650 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Background-8  	54164859	         4.449 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/NamedMutex/Cancelable-8         	36839010	         6.558 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContext/TryMutexContended/Cancelable-8  	29136230	         7.914 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey32-8                  	58901125	         4.095 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey128-8                 	58728771	         4.080 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKey1024-8                	59684166	         4.102 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyEqualCopy-8           	 7612482	        32.15 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/LongKeyCommonPrefix-8        	 1797002	       133.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/HotKey-8                     	51568088	         4.637 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/SameKeyParallel-8            	45238207	         5.282 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/IndependentKeys-8            	118001563	         2.025 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedMutex/ManyKeys-8                   	 7458366	        32.06 ns/op	       1 B/op	       0 allocs/op
+BenchmarkNamedMutex/UniqueNames-8                	 5230756	        46.20 ns/op	      18 B/op	       1 allocs/op
+BenchmarkNamedMutex/Create1024-8                 	    6531	     39087 ns/op	   33552 B/op	     195 allocs/op
+BenchmarkNamedOnceMutex/Uncontended-8            	16010628	        14.37 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/SameKeyParallel-8        	 7440302	        30.21 ns/op	         0.9842 leaders/op	       1 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/IndependentKeys-8        	98765431	         2.306 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNamedOnceMutex/Active256-8              	   16418	     14559 ns/op	       1 B/op	       0 allocs/op
+BenchmarkConstruction/NamedMutexFirstKey-8       	 4005649	        53.97 ns/op	     272 B/op	       2 allocs/op
+BenchmarkConstruction/NamedOnceFirstKey-8        	 4908811	        49.18 ns/op	     256 B/op	       1 allocs/op
+BenchmarkStandardMutex/Uncontended-8             	100000000	         2.459 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8               	 2205672	       111.9 ns/op	       0 B/op	       0 allocs/op
+PASS

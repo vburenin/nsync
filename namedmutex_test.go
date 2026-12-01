@@ -3,10 +3,27 @@ package nsync
 import (
 	"context"
 	"strconv"
+	"strings"
 	"testing"
 	"testing/synctest"
 	"time"
 )
+
+func TestNamedMutexFirstKeyStringEquality(t *testing.T) {
+	var m NamedMutex
+	key := strings.Repeat("x", 64)
+	m.Lock(key)
+	if m.TryLock(strings.Clone(key)) {
+		t.Fatal("equal strings acquired different locks")
+	}
+	for _, other := range []string{key[:63], "y" + key[1:], key[:63] + "y"} {
+		if !m.TryLock(other) {
+			t.Fatalf("distinct name %q matched the held lock", other)
+		}
+		m.Unlock(other)
+	}
+	m.Unlock(strings.Clone(key))
+}
 
 func TestLock(t *testing.T) {
 	l := NewNamedMutex()

@@ -1,0 +1,165 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+                                       │   base.txt   │               new.txt                │
+                                       │    sec/op    │    sec/op     vs base                │
+Context/NamedMutex/Background            8.421n ±  2%   4.726n ±  1%  -43.87% (p=0.000 n=12)
+Context/TryMutexContended/Background     3.447n ±  2%   3.442n ±  2%        ~ (p=0.766 n=12)
+Context/NamedMutex/Cancelable            8.554n ±  1%   6.584n ±  2%  -23.03% (p=0.000 n=12)
+Context/TryMutexContended/Cancelable     4.933n ±  1%   4.912n ±  2%        ~ (p=0.855 n=12)
+NamedMutex/LongKey32                     5.354n ±  1%   4.117n ±  2%  -23.11% (p=0.000 n=12)
+NamedMutex/LongKey128                    5.265n ±  2%   4.096n ±  2%  -22.20% (p=0.000 n=12)
+NamedMutex/LongKey1024                   5.254n ±  1%   4.093n ±  2%  -22.10% (p=0.000 n=12)
+NamedMutex/LongKeyEqualCopy              32.12n ±  2%   31.62n ±  1%   -1.56% (p=0.000 n=12)
+NamedMutex/LongKeyCommonPrefix           133.3n ±  2%   134.2n ±  1%        ~ (p=0.400 n=12)
+NamedMutex/HotKey                        8.508n ±  1%   4.658n ±  1%  -45.25% (p=0.000 n=12)
+NamedMutex/SameKeyParallel               5.277n ±  2%   4.127n ±  2%  -21.78% (p=0.000 n=12)
+NamedMutex/IndependentKeys               5.408n ±  4%   4.080n ±  2%  -24.57% (p=0.000 n=12)
+NamedMutex/ManyKeys                      32.72n ±  1%   32.76n ±  2%        ~ (p=0.989 n=12)
+NamedMutex/UniqueNames                   52.12n ±  2%   52.45n ±  2%        ~ (p=0.266 n=12)
+NamedMutex/Create1024                    45.84µ ±  2%   45.68µ ±  1%        ~ (p=0.713 n=12)
+NamedOnceMutex/Uncontended               15.43n ±  2%   14.32n ±  2%   -7.19% (p=0.000 n=12)
+NamedOnceMutex/SameKeyParallel           15.72n ±  2%   13.76n ±  1%  -12.44% (p=0.000 n=12)
+NamedOnceMutex/IndependentKeys           14.19n ±  1%   11.79n ±  1%  -16.95% (p=0.000 n=12)
+NamedOnceMutex/Active256                 18.94µ ±  1%   14.32µ ±  1%  -24.39% (p=0.000 n=12)
+Construction/NamedMutexFirstKey          56.55n ±  3%   56.63n ±  3%        ~ (p=0.702 n=12)
+Construction/NamedOnceFirstKey           68.86n ±  2%   56.01n ±  1%  -18.66% (p=0.000 n=12)
+StandardMutex/Uncontended                2.531n ±  2%   2.541n ±  5%        ~ (p=0.854 n=12)
+StandardMutex/Contended                  2.631n ±  1%   2.627n ±  2%        ~ (p=0.965 n=12)
+Context/NamedMutex/Background-8          8.399n ±  2%   4.730n ±  1%  -43.68% (p=0.000 n=12)
+Context/TryMutexContended/Background-8   4.413n ±  1%   4.429n ±  1%        ~ (p=0.966 n=12)
+Context/NamedMutex/Cancelable-8          8.560n ±  3%   6.581n ±  2%  -23.11% (p=0.000 n=12)
+Context/TryMutexContended/Cancelable-8   7.665n ±  1%   7.748n ±  3%        ~ (p=0.443 n=12)
+NamedMutex/LongKey32-8                   5.434n ±  3%   4.155n ±  2%  -23.55% (p=0.000 n=12)
+NamedMutex/LongKey128-8                  5.329n ±  2%   4.093n ±  2%  -23.19% (p=0.000 n=12)
+NamedMutex/LongKey1024-8                 5.284n ±  3%   4.102n ±  2%  -22.38% (p=0.000 n=12)
+NamedMutex/LongKeyEqualCopy-8            32.24n ±  2%   31.93n ±  1%   -0.96% (p=0.008 n=12)
+NamedMutex/LongKeyCommonPrefix-8         133.9n ±  2%   133.5n ±  2%        ~ (p=0.468 n=12)
+NamedMutex/HotKey-8                      8.521n ±  1%   4.639n ±  0%  -45.56% (p=0.000 n=12)
+NamedMutex/SameKeyParallel-8             6.679n ±  2%   5.325n ±  1%  -20.27% (p=0.000 n=12)
+NamedMutex/IndependentKeys-8             2.052n ±  9%   1.966n ±  6%   -4.21% (p=0.014 n=12)
+NamedMutex/ManyKeys-8                    32.18n ±  3%   31.81n ±  3%        ~ (p=0.418 n=12)
+NamedMutex/UniqueNames-8                 46.46n ±  1%   46.92n ±  2%        ~ (p=0.060 n=12)
+NamedMutex/Create1024-8                  38.77µ ±  2%   39.04µ ±  2%        ~ (p=0.378 n=12)
+NamedOnceMutex/Uncontended-8             15.63n ±  2%   14.36n ±  0%   -8.13% (p=0.000 n=12)
+NamedOnceMutex/SameKeyParallel-8         42.62n ±  3%   31.22n ±  3%  -26.77% (p=0.000 n=12)
+NamedOnceMutex/IndependentKeys-8         2.435n ± 30%   2.311n ± 29%        ~ (p=0.058 n=12)
+NamedOnceMutex/Active256-8               16.08µ ±  3%   14.39µ ±  2%  -10.52% (p=0.000 n=12)
+Construction/NamedMutexFirstKey-8        52.70n ±  3%   52.09n ±  3%        ~ (p=0.590 n=12)
+Construction/NamedOnceFirstKey-8         56.50n ±  4%   49.98n ±  2%  -11.54% (p=0.000 n=12)
+StandardMutex/Uncontended-8              2.531n ±  4%   2.516n ±  2%        ~ (p=0.921 n=12)
+StandardMutex/Contended-8                113.2n ±  3%   111.0n ±  2%        ~ (p=0.311 n=12)
+geomean                                  24.35n         20.99n        -13.80%
+
+                                       │    base.txt     │                new.txt                 │
+                                       │      B/op       │     B/op      vs base                  │
+Context/NamedMutex/Background               0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+Context/TryMutexContended/Background        0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+Context/NamedMutex/Cancelable               0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+Context/TryMutexContended/Cancelable        0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedMutex/LongKey32                        0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedMutex/LongKey128                       0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedMutex/LongKey1024                      0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedMutex/LongKeyEqualCopy                 0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedMutex/LongKeyCommonPrefix              0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedMutex/HotKey                           0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedMutex/SameKeyParallel                  0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedMutex/IndependentKeys                  0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedMutex/ManyKeys                         1.000 ± 0%       1.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedMutex/UniqueNames                      18.00 ± 0%       18.00 ± 0%        ~ (p=1.000 n=12) ¹
+NamedMutex/Create1024                     32.77Ki ± 0%     32.77Ki ± 0%        ~ (p=1.000 n=12) ¹
+NamedOnceMutex/Uncontended                  0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedOnceMutex/SameKeyParallel              0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedOnceMutex/IndependentKeys              0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedOnceMutex/Active256                 4610.000 ± 0%       1.000 ± 0%  -99.98% (p=0.000 n=12)
+Construction/NamedMutexFirstKey             272.0 ± 0%       272.0 ± 0%        ~ (p=1.000 n=12) ¹
+Construction/NamedOnceFirstKey              280.0 ± 0%       256.0 ± 0%   -8.57% (p=0.000 n=12)
+StandardMutex/Uncontended                   0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+StandardMutex/Contended                     0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+Context/NamedMutex/Background-8             0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+Context/TryMutexContended/Background-8      0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+Context/NamedMutex/Cancelable-8             0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+Context/TryMutexContended/Cancelable-8      0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedMutex/LongKey32-8                      0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedMutex/LongKey128-8                     0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedMutex/LongKey1024-8                    0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedMutex/LongKeyEqualCopy-8               0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedMutex/LongKeyCommonPrefix-8            0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedMutex/HotKey-8                         0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedMutex/SameKeyParallel-8                0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedMutex/IndependentKeys-8                0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedMutex/ManyKeys-8                       1.000 ± 0%       1.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedMutex/UniqueNames-8                    18.00 ± 0%       18.00 ± 0%        ~ (p=1.000 n=12) ¹
+NamedMutex/Create1024-8                   32.77Ki ± 0%     32.77Ki ± 0%        ~ (p=1.000 n=12) ¹
+NamedOnceMutex/Uncontended-8                0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedOnceMutex/SameKeyParallel-8            2.000 ± 0%       1.000 ± 0%  -50.00% (p=0.000 n=12)
+NamedOnceMutex/IndependentKeys-8            0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+NamedOnceMutex/Active256-8               4609.000 ± 0%       1.000 ± 0%  -99.98% (p=0.000 n=12)
+Construction/NamedMutexFirstKey-8           272.0 ± 0%       272.0 ± 0%        ~ (p=1.000 n=12) ¹
+Construction/NamedOnceFirstKey-8            280.0 ± 0%       256.0 ± 0%   -8.57% (p=0.000 n=12)
+StandardMutex/Uncontended-8                 0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+StandardMutex/Contended-8                   0.000 ± 0%       0.000 ± 0%        ~ (p=1.000 n=12) ¹
+geomean                                                ²                 -32.01%                ²
+¹ all samples are equal
+² summaries must be >0 to compute geomean
+
+                                       │   base.txt   │                 new.txt                 │
+                                       │  allocs/op   │ allocs/op   vs base                     │
+Context/NamedMutex/Background            0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+Context/TryMutexContended/Background     0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+Context/NamedMutex/Cancelable            0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+Context/TryMutexContended/Cancelable     0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedMutex/LongKey32                     0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedMutex/LongKey128                    0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedMutex/LongKey1024                   0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedMutex/LongKeyEqualCopy              0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedMutex/LongKeyCommonPrefix           0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedMutex/HotKey                        0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedMutex/SameKeyParallel               0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedMutex/IndependentKeys               0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedMutex/ManyKeys                      0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedMutex/UniqueNames                   1.000 ± 0%     1.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedMutex/Create1024                    195.0 ± 0%     195.0 ± 0%         ~ (p=1.000 n=12) ¹
+NamedOnceMutex/Uncontended               0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedOnceMutex/SameKeyParallel           0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedOnceMutex/IndependentKeys           0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedOnceMutex/Active256                 192.0 ± 0%       0.0 ± 0%  -100.00% (p=0.000 n=12)
+Construction/NamedMutexFirstKey          2.000 ± 0%     2.000 ± 0%         ~ (p=1.000 n=12) ¹
+Construction/NamedOnceFirstKey           2.000 ± 0%     1.000 ± 0%   -50.00% (p=0.000 n=12)
+StandardMutex/Uncontended                0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+StandardMutex/Contended                  0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+Context/NamedMutex/Background-8          0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+Context/TryMutexContended/Background-8   0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+Context/NamedMutex/Cancelable-8          0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+Context/TryMutexContended/Cancelable-8   0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedMutex/LongKey32-8                   0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedMutex/LongKey128-8                  0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedMutex/LongKey1024-8                 0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedMutex/LongKeyEqualCopy-8            0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedMutex/LongKeyCommonPrefix-8         0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedMutex/HotKey-8                      0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedMutex/SameKeyParallel-8             0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedMutex/IndependentKeys-8             0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedMutex/ManyKeys-8                    0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedMutex/UniqueNames-8                 1.000 ± 0%     1.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedMutex/Create1024-8                  195.0 ± 0%     195.0 ± 0%         ~ (p=1.000 n=12) ¹
+NamedOnceMutex/Uncontended-8             0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedOnceMutex/SameKeyParallel-8         0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedOnceMutex/IndependentKeys-8         0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+NamedOnceMutex/Active256-8               192.0 ± 0%       0.0 ± 0%  -100.00% (p=0.000 n=12)
+Construction/NamedMutexFirstKey-8        2.000 ± 0%     2.000 ± 0%         ~ (p=1.000 n=12) ¹
+Construction/NamedOnceFirstKey-8         2.000 ± 0%     1.000 ± 0%   -50.00% (p=0.000 n=12)
+StandardMutex/Uncontended-8              0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+StandardMutex/Contended-8                0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=12) ¹
+geomean                                             ²               ?                       ² ³
+¹ all samples are equal
+² summaries must be >0 to compute geomean
+³ ratios must be >0 to compute geomean
+
+                                 │  base.txt   │               new.txt                │
+                                 │ leaders/op  │ leaders/op   vs base                 │
+NamedOnceMutex/SameKeyParallel      1.000 ± 0%    1.000 ± 0%       ~ (p=1.000 n=12) ¹
+NamedOnceMutex/SameKeyParallel-8   973.6m ± 0%   982.4m ± 0%  +0.90% (p=0.000 n=12)
+geomean                            986.7m        991.2m       +0.45%
+¹ all samples are equal

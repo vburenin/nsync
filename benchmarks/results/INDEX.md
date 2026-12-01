@@ -1,6 +1,26 @@
 # Benchmark result files
 
-## Round 3 (current code) on native AMD64
+## Timed acquisition and ControlWaitGroup on Go 1.27.4, native ARM64
+
+The baseline includes the preceding named-lock changes. Both builds ran the
+same benchmark bodies in 12 alternating rounds.
+[Baseline samples](primitives-go1.27.4-arm64/base.txt),
+[optimized samples](primitives-go1.27.4-arm64/new.txt),
+[benchstat comparison](primitives-go1.27.4-arm64/comparison.txt),
+[environment](primitives-go1.27.4-arm64/environment.txt),
+[host load](primitives-go1.27.4-arm64/load.txt).
+
+## Named locks on Go 1.27.4, native ARM64
+
+An Apple M3 Max ran both revisions in 12 alternating rounds at GOMAXPROCS 1
+and 8. The logs include the unchanged standard mutex benchmarks.
+[Baseline samples](named-go1.27.4-arm64/base.txt),
+[optimized samples](named-go1.27.4-arm64/new.txt),
+[benchstat comparison](named-go1.27.4-arm64/comparison.txt),
+[environment](named-go1.27.4-arm64/environment.txt),
+[CPU and load samples](named-go1.27.4-arm64/load.txt).
+
+## Round 3 on native AMD64
 
 Round 3 against `6e6bc42`, the round 2 implementation, measured with
 [`compare-revisions.sh`](../compare-revisions.sh) in ten interleaved rounds,

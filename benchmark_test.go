@@ -67,6 +67,19 @@ func BenchmarkTryMutex(b *testing.B) {
 			}
 		}
 	})
+	b.Run("ZeroTimeoutHeldParallel", func(b *testing.B) {
+		m := newBenchTryMutex()
+		m.Lock()
+		defer m.Unlock()
+		b.ReportAllocs()
+		b.RunParallel(func(pb *testing.PB) {
+			for pb.Next() {
+				if m.TryLockTimeout(0) {
+					b.Error("acquired held lock")
+				}
+			}
+		})
+	})
 	b.Run("TimeoutPark", func(b *testing.B) {
 		m := newBenchTryMutex()
 		m.Lock()
@@ -117,6 +130,18 @@ func BenchmarkSemaphore(b *testing.B) {
 						s.Release()
 					}
 				})
+			})
+			b.Run("TimeoutExpired", func(b *testing.B) {
+				s := newBenchSemaphore(capacity)
+				for range capacity {
+					s.Acquire()
+				}
+				b.ReportAllocs()
+				for b.Loop() {
+					if s.TryAcquireTimeout(time.Nanosecond) {
+						b.Fatal("acquired full semaphore")
+					}
+				}
 			})
 		})
 	}
@@ -176,6 +201,22 @@ func BenchmarkNamedMutex(b *testing.B) {
 			for b.Loop() {
 				m.Lock(key)
 				m.Unlock(key)
+			}
+		})
+	}
+	first := strings.Repeat("k", 1024)
+	for _, tc := range []struct{ name, key string }{
+		{"LongKeyEqualCopy", strings.Clone(first)},
+		{"LongKeyCommonPrefix", first[:len(first)-1] + "x"},
+	} {
+		b.Run(tc.name, func(b *testing.B) {
+			m := newBenchNamedMutex()
+			m.Lock(first)
+			m.Unlock(first)
+			b.ReportAllocs()
+			for b.Loop() {
+				m.Lock(tc.key)
+				m.Unlock(tc.key)
 			}
 		})
 	}
@@ -334,6 +375,26 @@ func BenchmarkNamedOnceMutex(b *testing.B) {
 			}
 		})
 	})
+	b.Run("Active256", func(b *testing.B) {
+		// Model a batch of in-flight operations on distinct keys. Box keys
+		// once so allocations in the loop come from the lock implementation.
+		m := newBenchNamedOnceMutex()
+		var keys [256]any
+		for i := range keys {
+			keys[i] = i
+		}
+		b.ReportAllocs()
+		for b.Loop() {
+			for _, key := range keys {
+				if !m.Lock(key) {
+					b.Fatal("distinct key already active")
+				}
+			}
+			for _, key := range keys {
+				m.Unlock(key)
+			}
+		}
+	})
 }
 
 func BenchmarkTryFailureParallel(b *testing.B) {
@@ -400,6 +461,32 @@ func BenchmarkControlWaitGroup(b *testing.B) {
 			if cwg.Do(func() {}) {
 				b.Fatal("admitted after Abort")
 			}
+		}
+	})
+	b.Run("WaitingParallel", func(b *testing.B) {
+		cwg := newBenchControlWaitGroup(1)
+		b.ReportAllocs()
+		b.RunParallel(func(pb *testing.PB) {
+			for pb.Next() {
+				if cwg.Waiting() != 0 {
+					b.Error("unexpected queued submitter")
+				}
+			}
+		})
+	})
+	b.Run("WaitBatch64", func(b *testing.B) {
+		const size = 64
+		cwg := newBenchControlWaitGroup(size)
+		var release sync.WaitGroup
+		task := release.Wait
+		b.ReportAllocs()
+		for b.Loop() {
+			release.Add(1)
+			for range size {
+				cwg.Do(task)
+			}
+			release.Done()
+			cwg.Wait()
 		}
 	})
 }

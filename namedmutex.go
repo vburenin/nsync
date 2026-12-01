@@ -93,12 +93,18 @@ var namedMutexSeed = maphash.MakeSeed()
 // NewNamedMutex creates a named mutex.
 func NewNamedMutex() *NamedMutex { return &NamedMutex{} }
 
-// is reports whether f is the lock for name. Checking the suffix first
-// rejects long names that share a prefix without comparing every byte.
-func (f *namedFirst) is(name string) bool {
-	return len(f.name) == len(name) &&
-		(len(name) <= 32 || f.name[len(name)-8:] == name[len(name)-8:]) &&
-		f.name == name
+// sameName compares lock names. Reusing a string needs only a
+// length and address check. For other long strings, check the suffix first
+// to reject names with a common prefix without scanning it.
+func sameName(stored, name string) bool {
+	n := len(name)
+	if n != len(stored) {
+		return false
+	}
+	if unsafe.StringData(stored) == unsafe.StringData(name) {
+		return true
+	}
+	return (n <= 32 || stored[n-8:n] == name[n-8:n]) && stored == name
 }
 
 // newShard returns the shard for a name hash, creating it if necessary.
@@ -132,7 +138,7 @@ func (nm *NamedMutex) existingShard(h uint64) *namedShard {
 // Lock acquires the named lock, creating it if necessary.
 func (nm *NamedMutex) Lock(name string) {
 	f := nm.first.Load()
-	if f != nil && f.is(name) {
+	if f != nil && sameName(f.name, name) {
 		f.lock.lock()
 		return
 	}
@@ -142,7 +148,7 @@ func (nm *NamedMutex) Lock(name string) {
 // TryLock tries to acquire the named lock without waiting.
 func (nm *NamedMutex) TryLock(name string) bool {
 	f := nm.first.Load()
-	if f != nil && f.is(name) {
+	if f != nil && sameName(f.name, name) {
 		return f.lock.tryLock()
 	}
 	return nm.tryLockSlow(f, name)
@@ -155,8 +161,8 @@ func (nm *NamedMutex) TryLockTimeout(name string, timeout time.Duration) bool {
 		return nm.TryLock(name)
 	}
 	f := nm.first.Load()
-	if f != nil && f.is(name) {
-		return f.lock.lockTimeout(timeout)
+	if f != nil && sameName(f.name, name) {
+		return (TryMutex{state: &f.lock}).TryLockTimeout(timeout)
 	}
 	return nm.acquire(f, name, timeout, nil)
 }
@@ -169,7 +175,7 @@ func (nm *NamedMutex) LockContext(ctx context.Context, name string) error {
 		return err
 	}
 	f := nm.first.Load()
-	if f != nil && f.is(name) {
+	if f != nil && sameName(f.name, name) {
 		if f.lock.state.CompareAndSwap(0, stateUnit) || f.lock.acquireSlow(1, 0, ctx) == acquired {
 			return nil
 		}
@@ -182,7 +188,7 @@ func (nm *NamedMutex) LockContext(ctx context.Context, name string) error {
 // Unlock releases the named lock. It panics if the name is not locked.
 func (nm *NamedMutex) Unlock(name string) {
 	f := nm.first.Load()
-	if f != nil && f.is(name) {
+	if f != nil && sameName(f.name, name) {
 		if !f.lock.state.CompareAndSwap(stateUnit, 0) && !f.lock.releaseSlow(1) {
 			unlockOfUnlocked(name)
 		}
@@ -210,7 +216,7 @@ func (nm *NamedMutex) acquire(f *namedFirst, name string, timeout time.Duration,
 		if f, locked = nm.publishFirst(name); locked {
 			return true
 		}
-		if f.is(name) {
+		if sameName(f.name, name) {
 			return f.lock.state.CompareAndSwap(0, stateUnit) || f.lock.acquireSlow(1, timeout, ctx) == acquired
 		}
 	}
@@ -231,7 +237,7 @@ func (nm *NamedMutex) tryLockSlow(f *namedFirst, name string) bool {
 		if f, locked = nm.publishFirst(name); locked {
 			return true
 		}
-		if f.is(name) {
+		if sameName(f.name, name) {
 			return f.lock.tryLock()
 		}
 	}

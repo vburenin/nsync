@@ -98,13 +98,15 @@ func (l *lockState) tryLock() bool {
 	return s <= stateQueued && l.state.CompareAndSwap(s, s+stateUnit)
 }
 
-func (l *lockState) lockTimeout(timeout time.Duration) bool {
-	return l.state.CompareAndSwap(0, stateUnit) || l.lockTimeoutSlow(timeout)
-}
-
+// lockTimeout handles nonblocking probes and timed attempts that missed the
+// uncontended fast path.
+//
 //go:noinline
-func (l *lockState) lockTimeoutSlow(timeout time.Duration) bool {
-	return timeout > 0 && l.acquireSlow(1, timeout, nil) == acquired
+func (l *lockState) lockTimeout(timeout time.Duration) bool {
+	if timeout <= 0 {
+		return l.tryLock()
+	}
+	return l.acquireSlow(1, timeout, nil) == acquired
 }
 
 func (l *lockState) lockContext(ctx context.Context) error {
@@ -196,7 +198,7 @@ func (l *lockState) acquireSlow(limit lockWord, timeout time.Duration, ctx conte
 	}
 	if timeout > 0 {
 		// A tiny timeout can expire before parking; no timer is needed then.
-		if timeout -= time.Since(start); timeout <= 0 {
+		if time.Since(start) >= timeout {
 			return canceled
 		}
 	} else if ctx != nil && ctx.Err() != nil {
@@ -204,6 +206,7 @@ func (l *lockState) acquireSlow(limit lockWord, timeout time.Duration, ctx conte
 	}
 	q := l.waitQueue()
 	q.mu.Lock()
+	remaining := timeout
 	// Releases cannot miss this waiter: once stateQueued is set they take
 	// q.mu, and until then their compare-and-swap fails on the changed word.
 	for {
@@ -219,6 +222,14 @@ func (l *lockState) acquireSlow(limit lockWord, timeout time.Duration, ctx conte
 			}
 			continue
 		}
+		if timeout > 0 {
+			// Include time spent acquiring the queue lock before arming the timer.
+			remaining = timeout - time.Since(start)
+			if remaining <= 0 {
+				q.mu.Unlock()
+				return canceled
+			}
+		}
 		if s&stateQueued != 0 || l.state.CompareAndSwap(s, s|stateQueued) {
 			break
 		}
@@ -228,7 +239,7 @@ func (l *lockState) acquireSlow(limit lockWord, timeout time.Duration, ctx conte
 		w.since = time.Now()
 	}
 	q.pushBack(w)
-	c := w.arm(timeout, ctx)
+	c := w.arm(remaining, ctx)
 	result := l.park(w, q, limit)
 	w.disarm(c)
 	q.keep(w)

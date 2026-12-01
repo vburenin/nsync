@@ -1,0 +1,29 @@
+Tue Dec  1 01:10:21 UTC 2026
+Darwin M3-MBP-4.local 27.0.0 Darwin Kernel Version 27.0.0: Tue Aug 11 21:05:42 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T6031 arm64
+go version go1.27.4 darwin/arm64
+darwin
+arm64
+
+v8.0
+Apple M3 Max
+base: 45465632cb0a39b15f3e824e201d768a842f099a
+new: 45465632cb0a39b15f3e824e201d768a842f099a plus working tree changes:
+ M README.md
+ M benchmark_test.go
+ M benchmarks/README.md
+ M benchmarks/compare-linux-amd64.sh
+ M benchmarks/compare-revisions.sh
+ M go.mod
+ M namedmutex.go
+ M namedmutex_test.go
+ M namedoncemutex.go
+?? benchmarks/results/named-go1.27.4-arm64/
+17:10  up 55 days,  3:48, 28 users, load averages: 5.81 11.62 10.30
+17:14  up 55 days,  3:53, 28 users, load averages: 5.21 8.16 9.10
+Compiler versions read from the test binaries:
+base.test go1.27.4
+new.test go1.27.4
+Working tree source SHA-256:
+46cf96c6d8abe48041b31d75bffc8de0278c2caa534e13ec9a313a514005d8e8 benchmark_test.go
+3b12bf228d6ecd75a41c64799d30a2b25d74d6e9d8237c293cd9de27147f7387 namedmutex.go
+8ad3b73970c2d6f79e6670047fe85197ee94d89a04734e16d67c7db94da35fb3 namedoncemutex.go

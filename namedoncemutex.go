@@ -160,10 +160,9 @@ var namedOnceSeed = maphash.MakeSeed()
 type namedOnceShardData struct {
 	mu         lockState
 	primaryKey any
-	primary    *namedOnceEntry
-	locks      map[any]*namedOnceEntry
+	primary    *OnceMutex
+	locks      map[any]*OnceMutex
 	extraCount int
-	spare      *namedOnceEntry // an unshared entry, still running, for reuse
 }
 
 type namedOnceShard struct {
@@ -171,10 +170,9 @@ type namedOnceShard struct {
 	namedOnceShardData
 }
 
-type namedOnceEntry struct {
-	once   OnceMutex
-	shared bool
-}
+// &unsharedOnce marks an active key with no followers. It is only compared
+// by address. The first follower replaces it with that operation's own mutex.
+var unsharedOnce OnceMutex
 
 // NewNamedOnceMutex creates a named once mutex.
 func NewNamedOnceMutex() *NamedOnceMutex { return &NamedOnceMutex{} }
@@ -188,7 +186,7 @@ func (nom *NamedOnceMutex) shard(key any, create bool) *namedOnceShard {
 	kind := firstNone
 	switch k := key.(type) {
 	case string:
-		if nom.firstKind.Load() == firstString && nom.firstStr == k {
+		if nom.firstKind.Load() == firstString && sameName(nom.firstStr, k) {
 			return &nom.primaryShard
 		}
 		h, kind = maphash.String(namedOnceSeed, k), firstString
@@ -268,7 +266,7 @@ func (nom *NamedOnceMutex) setFirstKey(key any, kind uint32) {
 // Only callers receiving true should call Unlock.
 func (nom *NamedOnceMutex) Lock(key any) bool {
 	entry := nom.join(key)
-	return entry == nil || entry.once.Lock()
+	return entry == nil || entry.Lock()
 }
 
 // LockContext is like Lock, but stops waiting when ctx is done. It returns
@@ -283,59 +281,54 @@ func (nom *NamedOnceMutex) LockContext(ctx context.Context, key any) (bool, erro
 	if entry == nil {
 		return true, nil
 	}
-	return entry.once.LockContext(ctx)
+	return entry.LockContext(ctx)
 }
 
 // join starts an operation for key and returns nil, or returns the entry of
 // the operation already in progress.
-func (nom *NamedOnceMutex) join(key any) *namedOnceEntry {
+func (nom *NamedOnceMutex) join(key any) *OnceMutex {
 	sh := nom.shard(key, true)
 	sh.mu.lock()
 	entry := sh.primary
-	if entry == nil || sh.primaryKey != key {
+	primary := entry != nil && sh.primaryKey == key
+	if !primary {
 		entry = nil
 		if sh.extraCount != 0 {
 			entry = sh.locks[key]
 		}
 	}
-	if entry != nil {
-		// Mark before dropping the map lock. Unlock must not recycle this
-		// entry even if this caller has not yet entered OnceMutex.Lock.
-		entry.shared = true
-		sh.mu.unlock()
-		return entry
-	}
-	// A spare is still in the running state its previous leader left it in.
-	entry = sh.spare
-	if entry == nil {
-		entry = new(namedOnceEntry)
-		entry.once.state.Store(onceRunning)
-	} else {
-		sh.spare = nil
-	}
-	if sh.primary == nil {
-		sh.primaryKey, sh.primary = key, entry
-	} else {
-		if sh.locks == nil {
-			sh.locks = make(map[any]*namedOnceEntry)
+	if entry == &unsharedOnce {
+		entry = new(OnceMutex)
+		entry.state.Store(onceRunning)
+		if primary {
+			sh.primary = entry
+		} else {
+			sh.locks[key] = entry
 		}
-		sh.locks[key] = entry
-		sh.extraCount++
+	} else if entry == nil {
+		if sh.primary == nil {
+			sh.primaryKey, sh.primary = key, &unsharedOnce
+		} else {
+			if sh.locks == nil {
+				sh.locks = make(map[any]*OnceMutex)
+			}
+			sh.locks[key] = &unsharedOnce
+			sh.extraCount++
+		}
 	}
 	sh.mu.unlock()
-	return nil
+	return entry
 }
 
 // Unlock completes the active operation for key. Unknown keys are ignored.
-// Only unshared entries can be recycled; a shared entry remains alive through
-// the references held by its waiters, independently of later operations.
+// Followers keep a reference to their own operation's mutex across later calls.
 func (nom *NamedOnceMutex) Unlock(key any) {
 	sh := nom.shard(key, false)
 	if sh == nil {
 		return
 	}
 	sh.mu.lock()
-	var entry *namedOnceEntry
+	var entry *OnceMutex
 	if sh.primary != nil && sh.primaryKey == key {
 		entry = sh.primary
 		sh.primaryKey, sh.primary = nil, nil
@@ -346,14 +339,8 @@ func (nom *NamedOnceMutex) Unlock(key any) {
 			sh.extraCount--
 		}
 	}
-	if entry != nil {
-		if entry.shared {
-			entry.once.Unlock()
-		} else if sh.spare == nil {
-			// No other caller has ever received this entry, so its state is
-			// unobservable: it can be reused without being marked done.
-			sh.spare = entry
-		}
+	if entry != nil && entry != &unsharedOnce {
+		entry.Unlock()
 	}
 	sh.mu.unlock()
 }

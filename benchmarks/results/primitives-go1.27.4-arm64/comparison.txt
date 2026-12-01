@@ -1,0 +1,235 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+                                   │    base.txt     │                new.txt                 │
+                                   │     sec/op      │     sec/op      vs base                │
+TryMutex/Uncontended                    3.009n ±  3%     3.015n ±  3%        ~ (p=0.639 n=12)
+TryMutex/TrySuccess                     5.434n ±  2%     5.426n ±  0%        ~ (p=0.213 n=12)
+TryMutex/TryFailure                     1.888n ±  1%     1.895n ±  2%        ~ (p=0.138 n=12)
+TryMutex/TimeoutSuccess                 2.774n ±  2%     2.756n ±  0%   -0.63% (p=0.004 n=12)
+TryMutex/TimeoutExpired                 265.0n ±  2%     136.8n ±  1%  -48.40% (p=0.000 n=12)
+TryMutex/ZeroTimeoutHeldParallel       12.940n ±  9%     1.967n ±  2%  -84.80% (p=0.000 n=12)
+TryMutex/TimeoutPark                    14.98µ ±  3%     14.95µ ±  0%        ~ (p=0.203 n=12)
+TryMutex/Contended0                     2.651n ±  1%     2.647n ±  1%        ~ (p=0.898 n=12)
+TryMutex/Contended100                   216.6n ±  1%     215.3n ±  2%        ~ (p=0.117 n=12)
+Semaphore/1/Uncontended                 5.446n ±  0%     5.439n ±  1%        ~ (p=0.541 n=12)
+Semaphore/1/Parallel                    5.285n ±  0%     5.287n ±  2%        ~ (p=0.810 n=12)
+Semaphore/1/TimeoutExpired              272.6n ±  1%     127.0n ±  2%  -53.41% (p=0.000 n=12)
+Semaphore/8/Uncontended                 5.446n ±  2%     5.434n ±  0%        ~ (p=0.355 n=12)
+Semaphore/8/Parallel                    5.288n ±  1%     5.290n ±  1%        ~ (p=0.944 n=12)
+Semaphore/8/TimeoutExpired              251.6n ±  2%     147.5n ±  2%  -41.41% (p=0.000 n=12)
+Semaphore/64/Uncontended                5.429n ±  1%     5.436n ±  1%        ~ (p=0.943 n=12)
+Semaphore/64/Parallel                   5.291n ±  1%     5.276n ±  2%        ~ (p=0.247 n=12)
+Semaphore/64/TimeoutExpired             253.5n ±  3%     146.0n ±  3%  -42.39% (p=0.000 n=12)
+Semaphore/TryFailure                    1.894n ±  1%     1.898n ±  2%        ~ (p=0.660 n=12)
+Semaphore/TimeoutSuccess                5.177n ±  2%     5.158n ±  2%        ~ (p=0.311 n=12)
+Semaphore/Value                         1.889n ±  3%     1.891n ±  1%        ~ (p=0.989 n=12)
+Semaphore/Full8TryFailure               1.893n ±  0%     1.890n ±  2%        ~ (p=0.270 n=12)
+OnceMutex/First                         9.459n ±  3%     9.384n ±  1%        ~ (p=0.326 n=12)
+OnceMutex/Completed                     1.898n ±  2%     1.900n ±  0%        ~ (p=0.723 n=12)
+OnceMutex/CompletedParallel            0.5413n ±  1%    0.5448n ±  1%        ~ (p=0.060 n=12)
+TryFailureParallel                     0.5418n ±  2%    0.5424n ±  1%        ~ (p=0.843 n=12)
+ControlWaitGroup/1                      213.8n ±  2%     212.1n ±  2%        ~ (p=0.284 n=12)
+ControlWaitGroup/16                     214.2n ±  5%     211.4n ±  3%        ~ (p=0.225 n=12)
+ControlWaitGroup/256                    215.0n ±  2%     212.5n ±  1%        ~ (p=0.156 n=12)
+ControlWaitGroup/Aborted                1.896n ±  2%     1.894n ±  2%        ~ (p=0.876 n=12)
+ControlWaitGroup/WaitingParallel       2.4405n ±  1%    0.8108n ±  1%  -66.78% (p=0.000 n=12)
+ControlWaitGroup/WaitBatch64            6.625µ ±  1%     6.349µ ±  2%   -4.16% (p=0.000 n=12)
+SyncFlag/Read                           1.893n ±  0%     1.893n ±  1%        ~ (p=0.832 n=12)
+SyncFlag/Write                          5.436n ±  1%     5.440n ±  1%        ~ (p=0.799 n=12)
+StandardMutex/Uncontended               2.520n ±  2%     2.512n ±  2%        ~ (p=0.787 n=12)
+StandardMutex/Contended                 2.630n ±  0%     2.626n ±  0%        ~ (p=0.433 n=12)
+TryMutex/Uncontended-8                  3.010n ±  2%     3.022n ±  0%        ~ (p=0.619 n=12)
+TryMutex/TrySuccess-8                   5.421n ±  1%     5.441n ±  2%        ~ (p=0.887 n=12)
+TryMutex/TryFailure-8                   1.891n ±  0%     1.895n ±  3%        ~ (p=0.504 n=12)
+TryMutex/TimeoutSuccess-8               2.765n ±  1%     2.761n ±  2%        ~ (p=0.640 n=12)
+TryMutex/TimeoutExpired-8               341.1n ±  2%     121.2n ±  4%  -64.47% (p=0.000 n=12)
+TryMutex/ZeroTimeoutHeldParallel-8     2.1075n ±  0%    0.2425n ±  3%  -88.49% (p=0.000 n=12)
+TryMutex/TimeoutPark-8                  15.95µ ±  0%     15.90µ ±  3%        ~ (p=0.401 n=12)
+TryMutex/Contended0-8                   3.337n ±  2%     3.317n ±  1%        ~ (p=0.298 n=12)
+TryMutex/Contended100-8                 270.9n ±  1%     267.8n ±  1%   -1.13% (p=0.002 n=12)
+Semaphore/1/Uncontended-8               5.448n ±  2%     5.458n ±  2%        ~ (p=0.326 n=12)
+Semaphore/1/Parallel-8                  10.73n ±  7%     10.75n ±  5%        ~ (p=0.713 n=12)
+Semaphore/1/TimeoutExpired-8            352.7n ±  2%     118.8n ±  4%  -66.30% (p=0.000 n=12)
+Semaphore/8/Uncontended-8               5.436n ±  3%     5.463n ±  1%        ~ (p=0.193 n=12)
+Semaphore/8/Parallel-8                  14.82n ±  9%     14.29n ±  3%        ~ (p=0.080 n=12)
+Semaphore/8/TimeoutExpired-8            295.3n ±  3%     123.9n ±  1%  -58.03% (p=0.000 n=12)
+Semaphore/64/Uncontended-8              5.451n ±  2%     5.454n ±  1%        ~ (p=0.787 n=12)
+Semaphore/64/Parallel-8                 14.56n ±  8%     14.33n ± 11%        ~ (p=0.259 n=12)
+Semaphore/64/TimeoutExpired-8           294.1n ±  1%     123.4n ±  1%  -58.05% (p=0.000 n=12)
+Semaphore/TryFailure-8                  1.904n ±  1%     1.902n ±  2%        ~ (p=0.899 n=12)
+Semaphore/TimeoutSuccess-8              5.190n ±  1%     5.175n ±  0%        ~ (p=0.385 n=12)
+Semaphore/Value-8                       1.905n ±  2%     1.904n ±  2%        ~ (p=0.599 n=12)
+Semaphore/Full8TryFailure-8             1.899n ±  1%     1.898n ±  0%        ~ (p=0.618 n=12)
+OnceMutex/First-8                       7.524n ±  3%     7.489n ±  2%        ~ (p=0.114 n=12)
+OnceMutex/Completed-8                   1.898n ±  1%     1.892n ±  1%        ~ (p=0.522 n=12)
+OnceMutex/CompletedParallel-8         0.07172n ±  0%   0.07175n ±  0%        ~ (p=0.561 n=12)
+TryFailureParallel-8                  0.07178n ±  0%   0.07167n ±  0%        ~ (p=0.091 n=12)
+ControlWaitGroup/1-8                    260.2n ±  2%     259.9n ±  1%        ~ (p=0.702 n=12)
+ControlWaitGroup/16-8                   199.1n ±  3%     198.1n ±  1%        ~ (p=0.203 n=12)
+ControlWaitGroup/256-8                  211.8n ± 13%     216.2n ±  9%        ~ (p=0.541 n=12)
+ControlWaitGroup/Aborted-8              1.898n ±  0%     1.899n ±  2%        ~ (p=0.434 n=12)
+ControlWaitGroup/WaitingParallel-8   104.2000n ±  2%    0.1064n ±  0%  -99.90% (p=0.000 n=12)
+ControlWaitGroup/WaitBatch64-8          15.11µ ±  2%     14.54µ ±  4%   -3.81% (p=0.017 n=12)
+SyncFlag/Read-8                         1.905n ±  2%     1.896n ±  1%        ~ (p=0.103 n=12)
+SyncFlag/Write-8                        5.458n ±  2%     5.433n ±  1%        ~ (p=0.378 n=12)
+StandardMutex/Uncontended-8             2.523n ±  2%     2.527n ±  2%        ~ (p=0.799 n=12)
+StandardMutex/Contended-8               106.9n ±  4%     106.4n ±  2%        ~ (p=0.312 n=12)
+geomean                                 13.76n           10.63n        -22.78%
+
+                                   │    base.txt    │                 new.txt                  │
+                                   │      B/op      │      B/op       vs base                  │
+TryMutex/Uncontended                   0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+TryMutex/TrySuccess                    0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+TryMutex/TryFailure                    0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+TryMutex/TimeoutSuccess                0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+TryMutex/TimeoutExpired                72.50 ± 5%       24.50 ±   6%  -66.21% (p=0.000 n=12)
+TryMutex/ZeroTimeoutHeldParallel       0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+TryMutex/TimeoutPark                   112.0 ± 0%       112.0 ±   0%        ~ (p=1.000 n=12) ¹
+TryMutex/Contended0                    0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+TryMutex/Contended100                  0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+Semaphore/1/Uncontended                0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+Semaphore/1/Parallel                   0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+Semaphore/1/TimeoutExpired             74.00 ± 3%       21.00 ±   5%  -71.62% (p=0.000 n=12)
+Semaphore/8/Uncontended                0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+Semaphore/8/Parallel                   0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+Semaphore/8/TimeoutExpired             55.00 ± 5%       17.00 ±   6%  -69.09% (p=0.000 n=12)
+Semaphore/64/Uncontended               0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+Semaphore/64/Parallel                  0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+Semaphore/64/TimeoutExpired            57.00 ± 9%       16.00 ±  12%  -71.93% (p=0.000 n=12)
+Semaphore/TryFailure                   0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+Semaphore/TimeoutSuccess               0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+Semaphore/Value                        0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+Semaphore/Full8TryFailure              0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+OnceMutex/First                        16.00 ± 0%       16.00 ±   0%        ~ (p=1.000 n=12) ¹
+OnceMutex/Completed                    0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+OnceMutex/CompletedParallel            0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+TryFailureParallel                     0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+ControlWaitGroup/1                     24.00 ± 0%       24.00 ±   0%        ~ (p=1.000 n=12) ¹
+ControlWaitGroup/16                    24.00 ± 0%       24.00 ±   0%        ~ (p=1.000 n=12) ¹
+ControlWaitGroup/256                   24.00 ± 0%       24.00 ±   0%        ~ (p=1.000 n=12) ¹
+ControlWaitGroup/Aborted               0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+ControlWaitGroup/WaitingParallel       0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+ControlWaitGroup/WaitBatch64         1.500Ki ± 0%     1.500Ki ±   0%        ~ (p=1.000 n=12) ¹
+SyncFlag/Read                          0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+SyncFlag/Write                         0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+StandardMutex/Uncontended              0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+StandardMutex/Contended                0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+TryMutex/Uncontended-8                 0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+TryMutex/TrySuccess-8                  0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+TryMutex/TryFailure-8                  0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+TryMutex/TimeoutSuccess-8              0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+TryMutex/TimeoutExpired-8             65.000 ± 2%       7.000 ±  14%  -89.23% (p=0.000 n=12)
+TryMutex/ZeroTimeoutHeldParallel-8     0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+TryMutex/TimeoutPark-8                 112.0 ± 0%       112.0 ±   0%        ~ (p=1.000 n=12) ¹
+TryMutex/Contended0-8                  0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+TryMutex/Contended100-8                0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+Semaphore/1/Uncontended-8              0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+Semaphore/1/Parallel-8                 0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+Semaphore/1/TimeoutExpired-8          65.000 ± 2%       6.000 ±  17%  -90.77% (p=0.000 n=12)
+Semaphore/8/Uncontended-8              0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+Semaphore/8/Parallel-8                 0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+Semaphore/8/TimeoutExpired-8          38.000 ± 3%       1.000 ±   0%  -97.37% (p=0.000 n=12)
+Semaphore/64/Uncontended-8             0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+Semaphore/64/Parallel-8                0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+Semaphore/64/TimeoutExpired-8         38.000 ± 3%       1.000 ± 100%  -97.37% (p=0.000 n=12)
+Semaphore/TryFailure-8                 0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+Semaphore/TimeoutSuccess-8             0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+Semaphore/Value-8                      0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+Semaphore/Full8TryFailure-8            0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+OnceMutex/First-8                      16.00 ± 0%       16.00 ±   0%        ~ (p=1.000 n=12) ¹
+OnceMutex/Completed-8                  0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+OnceMutex/CompletedParallel-8          0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+TryFailureParallel-8                   0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+ControlWaitGroup/1-8                   24.00 ± 0%       24.00 ±   0%        ~ (p=1.000 n=12) ¹
+ControlWaitGroup/16-8                  24.00 ± 0%       24.00 ±   0%        ~ (p=1.000 n=12) ¹
+ControlWaitGroup/256-8                 24.00 ± 0%       24.00 ±   0%        ~ (p=1.000 n=12) ¹
+ControlWaitGroup/Aborted-8             0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+ControlWaitGroup/WaitingParallel-8     0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+ControlWaitGroup/WaitBatch64-8       1.507Ki ± 0%     1.508Ki ±   0%        ~ (p=0.454 n=12)
+SyncFlag/Read-8                        0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+SyncFlag/Write-8                       0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+StandardMutex/Uncontended-8            0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+StandardMutex/Contended-8              0.000 ± 0%       0.000 ±   0%        ~ (p=1.000 n=12) ¹
+geomean                                           ²                   -20.67%                ²
+¹ all samples are equal
+² summaries must be >0 to compute geomean
+
+                                   │   base.txt   │               new.txt               │
+                                   │  allocs/op   │ allocs/op   vs base                 │
+TryMutex/Uncontended                 0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+TryMutex/TrySuccess                  0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+TryMutex/TryFailure                  0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+TryMutex/TimeoutSuccess              0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+TryMutex/TimeoutExpired              0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+TryMutex/ZeroTimeoutHeldParallel     0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+TryMutex/TimeoutPark                 1.000 ± 0%     1.000 ± 0%       ~ (p=1.000 n=12) ¹
+TryMutex/Contended0                  0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+TryMutex/Contended100                0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/1/Uncontended              0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/1/Parallel                 0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/1/TimeoutExpired           0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/8/Uncontended              0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/8/Parallel                 0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/8/TimeoutExpired           0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/64/Uncontended             0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/64/Parallel                0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/64/TimeoutExpired          0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/TryFailure                 0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/TimeoutSuccess             0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/Value                      0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/Full8TryFailure            0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+OnceMutex/First                      1.000 ± 0%     1.000 ± 0%       ~ (p=1.000 n=12) ¹
+OnceMutex/Completed                  0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+OnceMutex/CompletedParallel          0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+TryFailureParallel                   0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+ControlWaitGroup/1                   1.000 ± 0%     1.000 ± 0%       ~ (p=1.000 n=12) ¹
+ControlWaitGroup/16                  1.000 ± 0%     1.000 ± 0%       ~ (p=1.000 n=12) ¹
+ControlWaitGroup/256                 1.000 ± 0%     1.000 ± 0%       ~ (p=1.000 n=12) ¹
+ControlWaitGroup/Aborted             0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+ControlWaitGroup/WaitingParallel     0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+ControlWaitGroup/WaitBatch64         64.00 ± 0%     64.00 ± 0%       ~ (p=1.000 n=12) ¹
+SyncFlag/Read                        0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+SyncFlag/Write                       0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+StandardMutex/Uncontended            0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+StandardMutex/Contended              0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+TryMutex/Uncontended-8               0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+TryMutex/TrySuccess-8                0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+TryMutex/TryFailure-8                0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+TryMutex/TimeoutSuccess-8            0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+TryMutex/TimeoutExpired-8            0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+TryMutex/ZeroTimeoutHeldParallel-8   0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+TryMutex/TimeoutPark-8               1.000 ± 0%     1.000 ± 0%       ~ (p=1.000 n=12) ¹
+TryMutex/Contended0-8                0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+TryMutex/Contended100-8              0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/1/Uncontended-8            0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/1/Parallel-8               0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/1/TimeoutExpired-8         0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/8/Uncontended-8            0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/8/Parallel-8               0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/8/TimeoutExpired-8         0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/64/Uncontended-8           0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/64/Parallel-8              0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/64/TimeoutExpired-8        0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/TryFailure-8               0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/TimeoutSuccess-8           0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/Value-8                    0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+Semaphore/Full8TryFailure-8          0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+OnceMutex/First-8                    1.000 ± 0%     1.000 ± 0%       ~ (p=1.000 n=12) ¹
+OnceMutex/Completed-8                0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+OnceMutex/CompletedParallel-8        0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+TryFailureParallel-8                 0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+ControlWaitGroup/1-8                 1.000 ± 0%     1.000 ± 0%       ~ (p=1.000 n=12) ¹
+ControlWaitGroup/16-8                1.000 ± 0%     1.000 ± 0%       ~ (p=1.000 n=12) ¹
+ControlWaitGroup/256-8               1.000 ± 0%     1.000 ± 0%       ~ (p=1.000 n=12) ¹
+ControlWaitGroup/Aborted-8           0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+ControlWaitGroup/WaitingParallel-8   0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+ControlWaitGroup/WaitBatch64-8       64.00 ± 0%     64.00 ± 0%       ~ (p=1.000 n=12) ¹
+SyncFlag/Read-8                      0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+SyncFlag/Write-8                     0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+StandardMutex/Uncontended-8          0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+StandardMutex/Contended-8            0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=12) ¹
+geomean                                         ²               +0.00%                ²
+¹ all samples are equal
+² summaries must be >0 to compute geomean

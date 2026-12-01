@@ -6,7 +6,7 @@ Synchronization primitives for Go: timed and context-aware locks, named locks,
 semaphores, a bounded goroutine executor, and an atomic flag with an optional
 external lock.
 
-Requires Go 1.27 or later. The development toolchain is Go 1.27.1.
+Requires Go 1.27 or later. The development toolchain is Go 1.27.4.
 The package uses only the standard library. Synchronization uses atomic fast
 paths and condition variables, with no channels in the library implementation.
 The default backend is portable Go. On amd64, arm64, the other 64-bit
@@ -144,7 +144,7 @@ with and without forced handoff, and check exclusion, capacity, and that every
 lock returns to its idle state. Use `-short` for a quicker run.
 
 See [performance measurements and design decisions](benchmarks/README.md) for
-the design, reproducible benchmarks, rejected experiments, allocation
-measurements, and throughput/latency tradeoffs. The current code is measured in
-the [round 3 report](benchmarks/results/round3-amd64/README.md) on an AMD Ryzen 9
-5950X; earlier rounds include Apple M3 Max ARM64 results.
+the design and reproducible benchmarks, including Go 1.27.4 measurements of
+named locks, timed acquisition, and worker groups on an Apple M3 Max.
+The [round 3 report](benchmarks/results/round3-amd64/README.md)
+covers the lock core's throughput and latency on an AMD Ryzen 9 5950X.

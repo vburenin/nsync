@@ -30,7 +30,9 @@ func (tm TryMutex) TryLock() bool { return tm.state.tryLock() }
 
 // TryLockTimeout tries immediately, then waits up to timeout for the mutex.
 // A non-positive timeout is equivalent to TryLock.
-func (tm TryMutex) TryLockTimeout(timeout time.Duration) bool { return tm.state.lockTimeout(timeout) }
+func (tm TryMutex) TryLockTimeout(timeout time.Duration) bool {
+	return timeout > 0 && tm.state.state.CompareAndSwap(0, stateUnit) || tm.state.lockTimeout(timeout)
+}
 
 // LockContext acquires the mutex, blocking until it is available or ctx is
 // done. It returns nil once the mutex is acquired, or ctx.Err() without

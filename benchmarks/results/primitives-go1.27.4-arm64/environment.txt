@@ -1,0 +1,19 @@
+Native macOS ARM64, Apple M3 Max
+27.0.1
+base.test go1.27.4
+final.test go1.27.4
+Default build tags; GOARM64=v8.0
+12 alternating rounds, GOMAXPROCS 1 and 8, 150ms per case, one process per GOMAXPROCS per build per round.
+Benchmark filter: ^Benchmark(TryMutex|TryFailureParallel|Semaphore|ControlWaitGroup|OnceMutex|SyncFlag|StandardMutex)$
+Time Machine inactive before measurement. Load sampled before each benchmark process.
+Baseline: the preceding Go 1.27.4 named-lock tree (4546563 plus the named-lock changes).
+Both builds used identical test sources. Production-file SHA-256 for every difference:
+cwaitgroup.go base d88445f9c565c229ac7e6524ae463350d9d9ad964c16533b1b6c50a40bb5ecc9 new 8661fa6826d7ddb0e74562fe0cc2fadc1a32b639782309f92c2af32bc93d03c4
+mutex.go base 2f6ef4747f7a521b855aab42d5c20309901ba54503e5849f70d52c692d1a328d new fed1b526a50a65bebe2fdb39c70bb206a9838a6e1e64c101fc7e05215b0a00ba
+namedmutex.go base 3b12bf228d6ecd75a41c64799d30a2b25d74d6e9d8237c293cd9de27147f7387 new 721728115506b4591fa3071ec2b6e3424b4b005fe54936e8c07403b48b838e56
+trymutex.go base 474b0c35eb05a9fcc12877ec083cce40a0ff90ed39149b3844b5b393460dc849 new ef63434d9b2c225ddde9c9bf337a9ef4ba8f10c074dbd32b4cff38239063cda7
+benchmark_test.go ba6aa3f8dd7d7d9be44c4239c1ccf7bfffbc676bd0c7bf7b5c75b380513408e6
+To reconstruct the baseline in a copy of the measured source, take cwaitgroup.go,
+mutex.go, and trymutex.go from 4546563. In namedmutex.go restore the first-name
+timed call to f.lock.lockTimeout(timeout). The base hashes above identify the
+result. Use the same benchmark_test.go and Go 1.27.4 for both binaries.

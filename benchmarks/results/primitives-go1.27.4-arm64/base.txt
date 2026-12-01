@@ -1,0 +1,984 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended         	55492201	         3.186 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess          	32177096	         5.455 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure          	94506792	         1.923 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess      	62286430	         2.787 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired      	  684486	       262.5 ns/op	      72 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel         	19825971	        13.00 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark                     	   10000	     15801 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0                      	62225408	         2.819 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100                    	  828122	       210.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended                  	32525466	         5.451 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel                     	33242782	         5.284 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired               	  669860	       274.5 ns/op	      76 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended                  	33492528	         5.576 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel                     	32574516	         5.318 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired               	  688906	       249.2 ns/op	      54 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended                 	33632286	         5.469 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel                    	33747888	         5.344 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired              	  755415	       241.1 ns/op	      49 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure                     	94527488	         1.957 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess                 	34218092	         5.259 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value                          	91589442	         1.950 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure                	88932805	         1.929 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First                          	18033361	        11.01 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed                      	78003693	         2.029 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel              	322505509	         0.5436 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel                       	331586620	         0.5454 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1                       	  784612	       214.2 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16                      	  804948	       224.7 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256                     	  853618	       270.8 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted                 	95332670	         1.893 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel         	75308545	         2.427 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64             	   27024	      6621 ns/op	    1536 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read                            	94140240	         1.882 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write                           	32328067	         5.441 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended                	69306285	         2.572 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended                  	68488824	         2.611 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended-8 	61547214	         3.014 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess-8  	34439319	         5.421 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure-8  	100000000	         1.887 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess-8         	65563809	         2.774 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired-8         	  532137	       350.6 ns/op	      65 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel-8         	80310819	         2.105 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark-8                     	   10000	     15778 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0-8                      	50424291	         3.338 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100-8                    	  653604	       273.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended-8                  	32547026	         5.546 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel-8                     	19198380	        11.57 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired-8               	  519099	       352.1 ns/op	      65 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended-8                  	33471507	         5.402 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel-8                     	11703669	        14.21 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired-8               	  632947	       289.8 ns/op	      37 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended-8                 	28330470	         5.630 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel-8                    	12221514	        14.44 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired-8              	  560499	       294.2 ns/op	      37 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure-8                     	95041173	         1.904 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess-8                 	35967930	         5.206 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value-8                          	94465477	         1.940 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure-8                	92845338	         1.900 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First-8                          	23424408	         7.465 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed-8                      	99257826	         1.890 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel-8              	1000000000	         0.07172 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel-8                       	1000000000	         0.07176 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1-8                       	  643507	       254.7 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16-8                      	  889125	       204.1 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256-8                     	  933348	       217.7 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted-8                 	95974406	         1.884 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel-8         	 1791708	       103.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64-8             	   12129	     14788 ns/op	    1543 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read-8                            	96443640	         1.942 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write-8                           	33705498	         5.425 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended-8                	67399952	         2.457 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8                  	 1756018	       102.8 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended         	60370615	         2.998 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess          	33232042	         5.418 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure          	95702224	         1.884 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess      	66283083	         2.760 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired      	  664369	       266.6 ns/op	      72 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel         	20006018	        13.29 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark                     	   12043	     14936 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0                      	64630981	         2.629 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100                    	  834056	       215.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended                  	33143829	         5.564 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel                     	32638749	         5.345 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired               	  676278	       268.3 ns/op	      74 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended                  	32682212	         5.417 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel                     	34779530	         5.283 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired               	  701662	       258.1 ns/op	      59 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended                 	33301980	         5.558 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel                    	33544014	         5.268 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired              	  713529	       257.1 ns/op	      58 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure                     	95124850	         1.885 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess                 	35811687	         5.163 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value                          	95870076	         1.954 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure                	94054156	         1.891 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First                          	20419544	         9.408 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed                      	95532932	         1.889 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel              	332668765	         0.5410 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel                       	331281991	         0.5535 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1                       	  799244	       218.2 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16                      	  872955	       207.5 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256                     	  895299	       207.0 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted                 	95299056	         1.887 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel         	72926161	         2.433 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64             	   25212	      6812 ns/op	    1536 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read                            	96917485	         1.889 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write                           	33116133	         5.430 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended                	79277691	         2.472 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended                  	69855438	         2.629 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended-8 	59604286	         3.005 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess-8  	33087218	         5.420 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure-8  	96366190	         1.888 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess-8         	65072980	         2.780 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired-8         	  538116	       339.8 ns/op	      65 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel-8         	87566397	         2.102 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark-8                     	   10000	     15991 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0-8                      	49790230	         3.372 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100-8                    	  656016	       272.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended-8                  	32243618	         5.548 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel-8                     	16804106	         9.742 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired-8               	  524245	       352.4 ns/op	      65 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended-8                  	33022220	         5.424 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel-8                     	12349243	        14.13 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired-8               	  628756	       294.9 ns/op	      37 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended-8                 	33276590	         5.563 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel-8                    	12569101	        14.15 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired-8              	  619212	       286.8 ns/op	      38 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure-8                     	96085425	         1.904 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess-8                 	33830871	         5.187 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value-8                          	93536862	         1.942 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure-8                	97155082	         1.890 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First-8                          	23331300	         7.388 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed-8                      	95889177	         1.886 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel-8              	1000000000	         0.07168 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel-8                       	1000000000	         0.07179 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1-8                       	  630536	       259.2 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16-8                      	  855326	       201.4 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256-8                     	  880876	       199.8 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted-8                 	96867466	         1.901 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel-8         	 1754710	       101.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64-8             	   10000	     15088 ns/op	    1546 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read-8                            	92781543	         1.953 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write-8                           	33488115	         5.412 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended-8                	67497890	         2.478 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8                  	 1763984	       103.2 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended         	60154556	         3.016 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess          	32816772	         5.564 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure          	96735187	         1.901 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess      	66170388	         2.758 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired      	  653860	       259.3 ns/op	      71 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel         	20869666	        13.12 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark                     	   10000	     15458 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0                      	68194732	         2.650 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100                    	  844359	       216.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended                  	33303008	         5.420 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel                     	34687654	         5.283 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired               	  673873	       274.0 ns/op	      75 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended                  	28598665	         5.580 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel                     	34534302	         5.258 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired               	  680056	       250.4 ns/op	      54 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended                 	33588092	         5.429 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel                    	33546364	         5.293 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired              	  715729	       244.9 ns/op	      51 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure                     	95034850	         1.895 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess                 	34996196	         5.164 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value                          	94541985	         1.888 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure                	97019767	         1.891 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First                          	19206145	         9.452 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed                      	94651754	         1.940 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel              	335262907	         0.5397 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel                       	332289543	         0.5412 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1                       	  863446	       211.1 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16                      	  880840	       209.7 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256                     	  875131	       214.8 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted                 	95022308	         1.886 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel         	74682350	         2.419 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64             	   27403	      6544 ns/op	    1536 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read                            	93025274	         1.884 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write                           	32298338	         5.503 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended                	67904233	         2.488 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended                  	68852293	         2.622 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended-8 	58283077	         2.970 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess-8  	33520076	         5.371 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure-8  	96254522	         1.873 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess-8         	66535246	         2.732 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired-8         	  526123	       339.6 ns/op	      65 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel-8         	80366112	         2.109 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark-8                     	   10000	     15896 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0-8                      	56410858	         3.399 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100-8                    	  662160	       271.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended-8                  	33321244	         5.442 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel-8                     	17913045	        10.00 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired-8               	  516085	       346.3 ns/op	      64 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended-8                  	32805802	         5.394 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel-8                     	12318536	        16.13 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired-8               	  630370	       293.4 ns/op	      37 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended-8                 	33221058	         5.565 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel-8                    	12339542	        14.22 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired-8              	  552528	       289.8 ns/op	      37 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure-8                     	95719222	         1.912 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess-8                 	34694059	         5.188 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value-8                          	96568699	         1.905 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure-8                	96381258	         1.952 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First-8                          	22560158	         7.491 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed-8                      	91243188	         1.923 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel-8              	1000000000	         0.07218 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel-8                       	1000000000	         0.07210 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1-8                       	  671901	       258.8 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16-8                      	  907143	       202.9 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256-8                     	  891824	       240.0 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted-8                 	95133247	         1.902 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel-8         	 1731745	       101.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64-8             	   10000	     15196 ns/op	    1543 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read-8                            	96503982	         1.918 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write-8                           	29739570	         5.543 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended-8                	70152627	         2.566 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8                  	 1697944	       107.0 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended         	57017653	         3.000 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess          	33852619	         5.592 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure          	93923218	         1.890 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess      	63084097	         2.764 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired      	  685408	       266.9 ns/op	      74 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel         	20733942	        13.55 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark                     	   10000	     15360 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0                      	64994666	         2.669 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100                    	  810734	       216.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended                  	33521637	         5.435 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel                     	33781405	         5.293 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired               	  639308	       275.6 ns/op	      77 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended                  	33089755	         5.612 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel                     	33697875	         5.287 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired               	  737163	       256.4 ns/op	      58 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended                 	33787214	         5.429 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel                    	33511752	         5.314 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired              	  802048	       246.6 ns/op	      52 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure                     	92941168	         1.895 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess                 	34705203	         5.178 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value                          	97155030	         1.894 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure                	94438614	         1.893 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First                          	20417712	         9.430 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed                      	97179105	         1.949 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel              	331529614	         0.5408 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel                       	330063764	         0.5406 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1                       	  843304	       209.5 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16                      	  864292	       214.0 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256                     	  807068	       220.9 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted                 	92847349	         1.897 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel         	71360127	         2.443 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64             	   27318	      6655 ns/op	    1536 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read                            	92931188	         1.899 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write                           	33354692	         5.575 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended                	68833651	         2.512 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended                  	68589927	         2.630 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended-8 	59994159	         3.070 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess-8  	31298904	         5.477 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure-8  	91171923	         1.898 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess-8         	65573769	         2.751 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired-8         	  523845	       340.5 ns/op	      65 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel-8         	88019559	         2.106 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark-8                     	   10000	     16416 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0-8                      	55042369	         3.377 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100-8                    	  665004	       269.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended-8                  	33245853	         5.455 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel-8                     	16451062	        10.92 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired-8               	  467143	       352.9 ns/op	      66 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended-8                  	30210846	         5.611 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel-8                     	11286562	        14.01 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired-8               	  630656	       303.2 ns/op	      38 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended-8                 	32610414	         5.450 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel-8                    	12632797	        14.25 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired-8              	  623025	       290.9 ns/op	      38 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure-8                     	94631004	         1.905 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess-8                 	34933927	         5.209 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value-8                          	95746768	         1.905 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure-8                	92197386	         1.898 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First-8                          	21039608	         7.768 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed-8                      	96765505	         1.957 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel-8              	1000000000	         0.07178 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel-8                       	1000000000	         0.07183 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1-8                       	  743558	       263.0 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16-8                      	  891952	       196.4 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256-8                     	  923826	       215.7 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted-8                 	96424266	         1.943 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel-8         	 1729237	       105.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64-8             	   10000	     15080 ns/op	    1545 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read-8                            	96376975	         1.905 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write-8                           	31637692	         5.467 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended-8                	72257728	         2.631 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8                  	 1634658	       106.8 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended         	58373631	         3.031 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess          	33410926	         5.454 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure          	96720008	         1.892 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess      	66471781	         2.830 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired      	  664993	       267.5 ns/op	      75 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel         	20592999	        12.94 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark                     	   12022	     14963 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0                      	69907446	         2.660 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100                    	  821260	       221.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended                  	33777444	         5.413 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel                     	33265059	         5.284 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired               	  658656	       267.9 ns/op	      74 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended                  	32959987	         5.412 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel                     	33199611	         5.286 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired               	  800547	       246.3 ns/op	      52 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended                 	32571816	         5.399 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel                    	34399290	         5.254 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired              	  689017	       252.6 ns/op	      57 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure                     	97181310	         1.894 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess                 	35006684	         5.268 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value                          	94091030	         1.887 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure                	96724322	         1.893 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First                          	19628332	         9.268 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed                      	93839587	         1.895 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel              	333078127	         0.5558 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel                       	332345528	         0.5398 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1                       	  878494	       213.4 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16                      	  809094	       214.6 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256                     	  822856	       215.2 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted                 	96424266	         1.936 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel         	70365163	         2.447 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64             	   27117	      6558 ns/op	    1536 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read                            	95710773	         1.896 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write                           	33479028	         5.425 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended                	69879166	         2.521 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended                  	69366380	         2.690 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended-8 	59287717	         3.010 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess-8  	32954206	         5.547 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure-8  	96443640	         1.889 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess-8         	65560849	         2.759 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired-8         	  511206	       344.7 ns/op	      65 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel-8         	81288585	         2.103 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark-8                     	   10000	     16050 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0-8                      	51497842	         3.264 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100-8                    	  669715	       269.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended-8                  	33676068	         5.420 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel-8                     	17461600	        10.95 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired-8               	  478914	       355.9 ns/op	      65 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended-8                  	33289668	         5.599 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel-8                     	11774517	        13.86 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired-8               	  567360	       303.9 ns/op	      38 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended-8                 	32956976	         5.438 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel-8                    	11050203	        15.76 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired-8              	  577840	       296.0 ns/op	      37 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure-8                     	96463022	         1.949 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess-8                 	34676234	         5.192 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value-8                          	93823298	         1.910 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure-8                	91482752	         1.900 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First-8                          	21399592	         7.428 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed-8                      	96428553	         1.936 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel-8              	1000000000	         0.07185 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel-8                       	1000000000	         0.07165 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1-8                       	  664615	       261.9 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16-8                      	  916107	       197.4 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256-8                     	  941155	       199.7 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted-8                 	96965360	         1.906 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel-8         	 1721874	       106.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64-8             	   10000	     15045 ns/op	    1542 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read-8                            	97024160	         1.905 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write-8                           	32870708	         5.449 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended-8                	72307305	         2.450 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8                  	 1463048	       123.6 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended         	59809764	         3.002 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess          	33430323	         5.430 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure          	95929651	         1.886 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess      	65491267	         2.809 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired      	  682312	       261.8 ns/op	      73 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel         	20849116	         8.798 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark                     	   12044	     14941 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0                      	69134379	         2.617 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100                    	  837290	       219.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended                  	31001524	         5.449 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel                     	34297963	         5.274 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired               	  648522	       274.3 ns/op	      76 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended                  	33459319	         5.408 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel                     	34569679	         5.265 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired               	  724357	       252.1 ns/op	      54 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended                 	33175387	         5.404 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel                    	33619459	         5.276 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired              	  713200	       254.2 ns/op	      57 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure                     	96639987	         1.886 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess                 	35409253	         5.205 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value                          	89820358	         1.924 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure                	95704413	         1.890 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First                          	19427865	         9.465 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed                      	93015228	         1.899 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel              	333281125	         0.5441 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel                       	310936544	         0.5550 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1                       	  847656	       212.9 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16                      	  858692	       211.7 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256                     	  893503	       208.5 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted                 	96385542	         1.900 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel         	73764202	         2.491 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64             	   26894	      6628 ns/op	    1536 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read                            	93409443	         1.883 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write                           	33490184	         5.423 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended                	68972122	         2.439 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended                  	68466030	         2.662 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended-8 	58591365	         2.993 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess-8  	33590968	         5.411 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure-8  	96117493	         1.888 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess-8         	64114939	         2.823 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired-8         	  519417	       336.0 ns/op	      63 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel-8         	86526314	         2.104 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark-8                     	   10000	     15934 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0-8                      	51282664	         3.394 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100-8                    	  640606	       269.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended-8                  	33219525	         5.560 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel-8                     	18033211	        10.01 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired-8               	  523255	       343.0 ns/op	      64 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended-8                  	33561482	         5.403 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel-8                     	11578820	        16.28 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired-8               	  565045	       300.9 ns/op	      38 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended-8                 	33246626	         5.442 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel-8                    	11825702	        14.35 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired-8              	  555333	       296.0 ns/op	      38 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure-8                     	92825371	         1.886 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess-8                 	34749872	         5.163 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value-8                          	96733003	         1.950 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure-8                	95288511	         1.901 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First-8                          	21756100	         7.543 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed-8                      	92386670	         1.894 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel-8              	1000000000	         0.07150 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel-8                       	1000000000	         0.07161 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1-8                       	  659300	       263.0 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16-8                      	  839518	       199.5 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256-8                     	  952212	       229.0 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted-8                 	92763565	         1.896 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel-8         	 1736179	       104.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64-8             	   10000	     15809 ns/op	    1544 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read-8                            	86498622	         1.928 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write-8                           	33047484	         5.468 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended-8                	79884610	         2.501 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8                  	 1699964	       106.4 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended         	58637498	         3.093 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess          	32970553	         5.418 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure          	96611875	         1.886 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess      	65634550	         2.782 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired      	  669724	       269.2 ns/op	      76 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel         	20928811	        13.60 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark                     	   12019	     14964 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0                      	68817204	         2.653 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100                    	  845070	       217.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended                  	31331592	         5.449 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel                     	33234601	         5.277 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired               	  630058	       277.6 ns/op	      74 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended                  	33865357	         5.419 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel                     	34350594	         5.289 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired               	  678210	       255.5 ns/op	      57 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended                 	32684930	         5.428 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel                    	32951691	         5.448 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired              	  734131	       253.4 ns/op	      56 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure                     	97017624	         1.892 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess                 	34936470	         5.156 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value                          	91527362	         1.889 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure                	96995823	         1.895 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First                          	19252022	         9.728 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed                      	87389245	         1.891 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel              	333559566	         0.5405 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel                       	333492872	         0.5403 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1                       	  865990	       211.2 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16                      	  878066	       226.1 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256                     	  806917	       212.4 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted                 	96053379	         1.883 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel         	74520028	         2.423 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64             	   27619	      6539 ns/op	    1536 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read                            	97181310	         1.945 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write                           	33283764	         5.414 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended                	70849879	         2.534 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended                  	68329580	         2.629 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended-8 	59066415	         3.011 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess-8  	33633858	         5.417 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure-8  	96308185	         1.889 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess-8         	64695838	         2.833 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired-8         	  522445	       341.8 ns/op	      65 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel-8         	81846082	         2.114 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark-8                     	   10000	     15922 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0-8                      	51847050	         3.343 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100-8                    	  637224	       270.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended-8                  	32597864	         5.602 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel-8                     	16802865	        10.67 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired-8               	  519748	       361.1 ns/op	      66 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended-8                  	33484740	         5.418 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel-8                     	11092137	        16.17 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired-8               	  572996	       305.3 ns/op	      38 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended-8                 	30859784	         5.498 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel-8                    	11129402	        16.19 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired-8              	  562719	       304.1 ns/op	      38 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure-8                     	94043886	         1.904 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess-8                 	35087719	         5.218 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value-8                          	93401397	         1.968 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure-8                	88213672	         1.948 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First-8                          	20329220	         7.767 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed-8                      	92917180	         1.901 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel-8              	1000000000	         0.07160 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel-8                       	1000000000	         0.07164 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1-8                       	  661237	       260.5 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16-8                      	  922563	       204.8 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256-8                     	  919813	       207.8 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted-8                 	95448536	         1.894 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel-8         	 1738252	       102.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64-8             	    9898	     17674 ns/op	    1548 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read-8                            	91473081	         1.968 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write-8                           	32403968	         5.614 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended-8                	68493150	         2.666 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8                  	 1491722	       106.7 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended         	59203222	         3.093 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess          	33477210	         5.427 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure          	96194492	         1.894 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess      	66177468	         2.765 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired      	  685234	       261.8 ns/op	      72 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel         	20487331	        11.76 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark                     	   12018	     14987 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0                      	67493689	         2.640 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100                    	  841416	       216.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended                  	33310971	         5.423 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel                     	34409970	         5.301 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired               	  671850	       270.9 ns/op	      71 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended                  	32336053	         5.449 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel                     	33594104	         5.298 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired               	  729950	       255.3 ns/op	      57 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended                 	33741296	         5.422 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel                    	34069395	         5.433 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired              	  692174	       254.7 ns/op	      57 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure                     	96904441	         1.890 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess                 	35145382	         5.176 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value                          	97155030	         1.876 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure                	96046972	         1.894 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First                          	18365785	         9.724 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed                      	94084833	         1.902 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel              	335017989	         0.5417 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel                       	331656874	         0.5413 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1                       	  792819	       225.2 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16                      	  646590	       233.2 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256                     	  859034	       219.7 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted                 	92891239	         1.896 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel         	73279935	         2.427 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64             	   27375	      6573 ns/op	    1536 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read                            	96887019	         1.938 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write                           	32764755	         5.448 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended                	68569233	         2.523 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended                  	69704383	         2.620 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended-8 	59215395	         3.100 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess-8  	33665568	         5.456 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure-8  	96098198	         1.896 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess-8         	66309528	         2.772 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired-8         	  521002	       352.4 ns/op	      65 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel-8         	80554933	         2.119 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark-8                     	   10000	     16023 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0-8                      	56646079	         3.327 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100-8                    	  686400	       271.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended-8                  	32421723	         5.418 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel-8                     	17418933	        10.18 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired-8               	  479360	       352.5 ns/op	      65 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended-8                  	33523972	         5.447 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel-8                     	12613764	        16.49 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired-8               	  574215	       295.7 ns/op	      37 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended-8                 	33275821	         5.448 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel-8                    	11161549	        14.17 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired-8              	  649564	       302.5 ns/op	      38 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure-8                     	96698394	         1.896 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess-8                 	33996477	         5.146 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value-8                          	93330740	         1.886 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure-8                	95101832	         1.890 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First-8                          	21689576	         7.816 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed-8                      	94086898	         1.897 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel-8              	1000000000	         0.07178 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel-8                       	1000000000	         0.07179 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1-8                       	  646899	       260.4 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16-8                      	  916652	       197.1 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256-8                     	  932480	       240.0 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted-8                 	94506792	         1.901 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel-8         	 1694090	       105.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64-8             	   12150	     14724 ns/op	    1543 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read-8                            	91560325	         1.902 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write-8                           	33041666	         5.527 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended-8                	68346859	         2.517 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8                  	 1693838	       107.0 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended         	59667670	         3.015 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess          	32474607	         5.438 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure          	90907161	         1.954 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess      	65141652	         2.766 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired      	  672351	       269.8 ns/op	      76 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel         	20920908	        12.94 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark                     	   10000	     15047 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0                      	69550647	         2.696 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100                    	  815371	       217.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended                  	32923315	         5.453 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel                     	32946667	         5.294 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired               	  643268	       275.7 ns/op	      76 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended                  	33521113	         5.444 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel                     	34081226	         5.450 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired               	  729594	       250.0 ns/op	      55 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended                 	33086714	         5.448 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel                    	33849697	         5.283 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired              	  713990	       253.7 ns/op	      57 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure                     	96635682	         1.932 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess                 	34088758	         5.184 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value                          	96361857	         1.889 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure                	96893590	         1.892 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First                          	19338117	         9.224 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed                      	97139773	         1.897 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel              	311495032	         0.5428 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel                       	335592110	         0.5439 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1                       	  854632	       216.0 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16                      	  828840	       214.3 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256                     	  839796	       215.2 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted                 	95583662	         1.933 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel         	75049501	         2.443 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64             	   26864	      6658 ns/op	    1536 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read                            	97185664	         1.891 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write                           	33629408	         5.431 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended                	71301247	         2.570 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended                  	67602459	         2.626 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended-8 	51895003	         3.088 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess-8  	33750260	         5.441 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure-8  	93322659	         1.893 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess-8         	64978032	         2.765 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired-8         	  516214	       341.8 ns/op	      66 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel-8         	79838832	         2.112 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark-8                     	   10000	     15934 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0-8                      	55490628	         3.337 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100-8                    	  687076	       270.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended-8                  	33564349	         5.431 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel-8                     	16351435	        11.42 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired-8               	  520192	       347.7 ns/op	      66 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended-8                  	33327932	         5.447 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel-8                     	12804324	        13.90 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired-8               	  563548	       298.0 ns/op	      38 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended-8                 	33516432	         5.401 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel-8                    	11119060	        16.56 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired-8              	  595540	       294.1 ns/op	      38 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure-8                     	93508533	         1.899 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess-8                 	35230219	         5.170 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value-8                          	93274300	         1.890 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure-8                	92678023	         1.899 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First-8                          	23486554	         7.685 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed-8                      	94461313	         1.890 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel-8              	1000000000	         0.07168 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel-8                       	1000000000	         0.07176 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1-8                       	  703261	       260.9 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16-8                      	  914749	       204.4 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256-8                     	  876072	       264.3 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted-8                 	96592432	         1.897 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel-8         	 1681759	       104.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64-8             	   12091	     14778 ns/op	    1542 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read-8                            	91698344	         1.901 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write-8                           	32752580	         5.565 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended-8                	90899541	         2.563 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8                  	 1706566	       106.4 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended         	60389167	         3.003 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess          	33092036	         5.569 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure          	95742592	         1.885 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess      	63144046	         2.818 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired      	  688830	       263.4 ns/op	      72 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel         	20656910	         8.698 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark                     	   10000	     15329 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0                      	64739468	         2.658 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100                    	  789170	       216.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended                  	33562258	         5.442 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel                     	34112713	         5.274 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired               	  665280	       270.0 ns/op	      73 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended                  	33002542	         5.572 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel                     	33723918	         5.294 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired               	  685050	       250.0 ns/op	      55 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended                 	33488632	         5.430 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel                    	33560956	         5.308 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired              	  744736	       247.3 ns/op	      53 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure                     	90418183	         1.915 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess                 	34971828	         5.114 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value                          	95317929	         1.878 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure                	89613541	         1.881 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First                          	19760858	         9.293 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed                      	95721361	         1.942 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel              	337190997	         0.5386 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel                       	334716100	         0.5369 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1                       	  875947	       209.4 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16                      	  879854	       209.4 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256                     	  874510	       214.6 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted                 	95991500	         1.890 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel         	73580749	         2.438 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64             	   26698	      6697 ns/op	    1536 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read                            	96622713	         1.894 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write                           	32081746	         5.526 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended                	66645068	         2.390 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended                  	70104841	         2.638 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended-8 	59470533	         3.032 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess-8  	32654293	         5.573 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure-8  	94963855	         1.898 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess-8         	66022724	         2.766 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired-8         	  531514	       347.5 ns/op	      65 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel-8         	81146582	         2.103 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark-8                     	   10000	     16010 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0-8                      	52502364	         3.216 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100-8                    	  692206	       271.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended-8                  	32391332	         5.453 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel-8                     	16153518	        10.79 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired-8               	  514168	       358.8 ns/op	      66 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended-8                  	32922562	         5.578 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel-8                     	11130835	        14.79 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired-8               	  565052	       285.4 ns/op	      37 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended-8                 	31984834	         5.453 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel-8                    	11953910	        14.68 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired-8              	  567800	       293.5 ns/op	      38 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure-8                     	92040208	         1.950 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess-8                 	34420939	         5.140 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value-8                          	95408467	         1.889 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure-8                	96980563	         1.892 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First-8                          	23150008	         7.505 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed-8                      	95731950	         1.924 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel-8              	1000000000	         0.07213 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel-8                       	1000000000	         0.07169 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1-8                       	  666861	       254.6 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16-8                      	  900787	       198.3 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256-8                     	  885553	       200.8 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted-8                 	89580092	         1.899 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel-8         	 1741752	       107.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64-8             	   12181	     15134 ns/op	    1544 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read-8                            	91903176	         1.900 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write-8                           	33735237	         5.421 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended-8                	71127493	         2.484 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8                  	 1636346	       114.0 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended         	57081697	         3.002 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess          	33351088	         5.410 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure          	93502461	         1.880 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess      	63930852	         2.764 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired      	  671109	       262.6 ns/op	      70 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel         	20666889	        12.77 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark                     	   12031	     14976 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0                      	67659633	         2.638 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100                    	  804768	       216.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended                  	33625740	         5.576 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel                     	33804669	         5.287 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired               	  680378	       270.3 ns/op	      74 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended                  	33550791	         5.431 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel                     	34586006	         5.250 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired               	  666666	       258.6 ns/op	      58 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended                 	33413773	         5.556 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel                    	34697958	         5.289 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired              	  676638	       260.2 ns/op	      59 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure                     	97181310	         1.896 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess                 	35535374	         5.171 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value                          	96348962	         1.948 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure                	93256178	         1.891 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First                          	19579492	         9.502 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed                      	90651558	         1.898 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel              	334862694	         0.5396 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel                       	331800042	         0.5566 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1                       	  806451	       216.6 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16                      	  877014	       218.8 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256                     	  850660	       217.5 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted                 	92343208	         1.898 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel         	71987991	         2.463 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64             	   26042	      6772 ns/op	    1536 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read                            	96906632	         1.898 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write                           	33052035	         5.451 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended                	66836852	         2.578 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended                  	68719784	         2.633 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended-8 	58372060	         2.993 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess-8  	33222590	         5.421 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure-8  	94210009	         1.944 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess-8         	66080313	         2.746 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired-8         	  535660	       340.4 ns/op	      64 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel-8         	81853825	         2.111 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark-8                     	   10000	     15920 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0-8                      	52422730	         3.296 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100-8                    	  646144	       265.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended-8                  	33531004	         5.406 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel-8                     	18785467	         9.577 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired-8               	  525118	       360.3 ns/op	      65 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended-8                  	33562002	         5.424 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel-8                     	11979700	        14.85 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired-8               	  557347	       290.0 ns/op	      38 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended-8                 	33620508	         5.419 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel-8                    	12693300	        15.55 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired-8              	  611334	       288.3 ns/op	      37 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure-8                     	96568699	         1.901 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess-8                 	34308043	         5.295 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value-8                          	96203077	         1.889 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure-8                	96791521	         1.887 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First-8                          	23025507	         7.387 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed-8                      	95558290	         1.883 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel-8              	1000000000	         0.07173 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel-8                       	1000000000	         0.07214 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1-8                       	  677880	       260.1 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16-8                      	  896042	       198.7 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256-8                     	  941299	       199.0 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted-8                 	93063318	         1.885 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel-8         	 1709314	       104.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64-8             	   10000	     15171 ns/op	    1545 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read-8                            	94546057	         1.888 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write-8                           	33730237	         5.417 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended-8                	75121288	         2.553 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8                  	 1554735	       110.9 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended         	58322413	         2.989 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess          	33713654	         5.398 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure          	96895729	         1.886 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess      	65523046	         2.830 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired      	  637261	       276.5 ns/op	      79 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel         	20512820	        12.84 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark                     	   12097	     14879 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0                      	68390148	         2.647 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100                    	  820714	       220.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended                  	33294027	         5.390 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel                     	34357432	         5.316 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired               	  667881	       271.2 ns/op	      74 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended                  	33606642	         5.469 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel                     	34309404	         5.451 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired               	  772545	       251.2 ns/op	      55 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended                 	33312512	         5.417 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel                    	34160996	         5.289 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired              	  718466	       253.5 ns/op	      57 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure                     	93644356	         1.890 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess                 	35906040	         5.286 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value                          	95831796	         1.890 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure                	93768313	         1.897 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First                          	18800019	         9.589 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed                      	96930532	         1.896 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel              	330538294	         0.5579 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel                       	334684722	         0.5422 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1                       	  779571	       217.9 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16                      	  867417	       212.3 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256                     	  888814	       209.7 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted                 	93109435	         1.961 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel         	72849925	         2.443 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64             	   26967	      6618 ns/op	    1536 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read                            	95623879	         1.892 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write                           	33113599	         5.420 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended                	91358964	         2.519 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended                  	65500204	         2.632 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/vburenin/nsync
+cpu: Apple M3 Max
+BenchmarkTryMutex/Uncontended-8 	59970014	         3.005 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TrySuccess-8  	33315076	         5.421 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TryFailure-8  	92501374	         1.950 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutSuccess-8         	64642586	         2.750 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutExpired-8         	  518943	       337.3 ns/op	      64 B/op	       0 allocs/op
+BenchmarkTryMutex/ZeroTimeoutHeldParallel-8         	80478398	         2.119 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/TimeoutPark-8                     	   10000	     15974 ns/op	     112 B/op	       1 allocs/op
+BenchmarkTryMutex/Contended0-8                      	50976453	         3.278 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryMutex/Contended100-8                    	  650200	       265.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Uncontended-8                  	32918300	         5.440 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/Parallel-8                     	18080835	        11.80 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/1/TimeoutExpired-8               	  518277	       355.5 ns/op	      65 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Uncontended-8                  	31840795	         5.462 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/Parallel-8                     	11096811	        15.86 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/8/TimeoutExpired-8               	  527678	       292.2 ns/op	      39 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Uncontended-8                 	33443522	         5.452 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/Parallel-8                    	12953328	        15.61 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/64/TimeoutExpired-8              	  636867	       295.0 ns/op	      37 B/op	       0 allocs/op
+BenchmarkSemaphore/TryFailure-8                     	92238726	         1.919 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/TimeoutSuccess-8                 	31082714	         5.299 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Value-8                          	93992764	         1.902 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSemaphore/Full8TryFailure-8                	94220266	         1.907 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/First-8                          	22923000	         7.648 ns/op	      16 B/op	       1 allocs/op
+BenchmarkOnceMutex/Completed-8                      	92146270	         1.899 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOnceMutex/CompletedParallel-8              	1000000000	         0.07171 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTryFailureParallel-8                       	1000000000	         0.07244 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/1-8                       	  668575	       255.9 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/16-8                      	  918367	       194.7 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/256-8                     	  955435	       200.0 ns/op	      24 B/op	       1 allocs/op
+BenchmarkControlWaitGroup/Aborted-8                 	95047396	         1.890 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitingParallel-8         	 1678375	       106.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkControlWaitGroup/WaitBatch64-8             	   11778	     15228 ns/op	    1543 B/op	      64 allocs/op
+BenchmarkSyncFlag/Read-8                            	96327512	         1.885 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncFlag/Write-8                           	33711810	         5.420 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Uncontended-8                	89398437	         2.529 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStandardMutex/Contended-8                  	 1667115	       109.6 ns/op	       0 B/op	       0 allocs/op
+PASS

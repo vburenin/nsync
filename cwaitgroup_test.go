@@ -77,6 +77,31 @@ func TestCWaitGroupConcurrentSubmitters(t *testing.T) {
 	})
 }
 
+func TestControlWaitGroupWaitsForLastCompletion(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		cwg := NewControlWaitGroup(2)
+		first, last := make(chan struct{}), make(chan struct{})
+		cwg.Do(func() { <-first })
+		cwg.Do(func() { <-last })
+		done := make(chan struct{})
+		go func() { cwg.Wait(); close(done) }()
+		synctest.Wait()
+
+		close(first)
+		synctest.Wait()
+		if n := cwg.Working(); n != 1 {
+			t.Fatalf("Working() = %d, want 1", n)
+		}
+		select {
+		case <-done:
+			t.Fatal("Wait returned with one task still running")
+		default:
+		}
+		close(last)
+		<-done
+	})
+}
+
 func TestAbortConcurrentWithSubmission(t *testing.T) {
 	for range 50 {
 		cwg := NewControlWaitGroup(2)

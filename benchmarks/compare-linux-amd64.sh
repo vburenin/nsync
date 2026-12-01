@@ -6,7 +6,6 @@ cd "$(dirname "$0")/.."
 # GOMAXPROCS=32 for the 5950X's hardware threads. Run on an otherwise idle host.
 test "$(uname -s)" = Linux
 test "$(uname -m)" = x86_64
-export GOTOOLCHAIN=go1.27.1
 export GOAMD64=v1
 task_output=${1:-benchmarks/results/linux-amd64}
 mkdir -p "$task_output"

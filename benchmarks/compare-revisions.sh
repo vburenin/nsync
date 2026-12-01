@@ -20,7 +20,10 @@ trap 'rm -rf "$task_work"' EXIT
 mkdir -p "$task_output" "$task_work/base"
 git archive "$task_rev" | tar -x -C "$task_work/base"
 cp benchmark_test.go "$task_work/base/"
-(cd "$task_work/base" && go test -c -o "$task_work/base.test" .)
+# Use the working tree's compiler even when the archived go.mod selects an
+# older toolchain. This keeps compiler changes out of the code comparison.
+task_goroot=$(go env GOROOT)
+(cd "$task_work/base" && GOTOOLCHAIN=local "$task_goroot/bin/go" test -c -o "$task_work/base.test" .)
 go test -c -o "$task_work/new.test" .
 
 {

@@ -129,7 +129,9 @@ func (cwg *ControlWaitGroup) admitSlow(ctx context.Context) error {
 func (cwg *ControlWaitGroup) finish() {
 	for {
 		s := cwg.state.Load()
-		if s&(cwgQueued|cwgWaiting) != 0 {
+		// A queued submitter needs this slot. A Wait caller only needs a
+		// wakeup when the last running task finishes.
+		if s&cwgQueued != 0 || s&cwgWaiting != 0 && s>>cwgShift == 1 {
 			cwg.finishSlow()
 			return
 		}
@@ -206,6 +208,13 @@ func (cwg *ControlWaitGroup) Working() int { return int(cwg.state.Load() >> cwgS
 
 // Waiting returns a snapshot of the number of pending Do calls.
 func (cwg *ControlWaitGroup) Waiting() int {
+	if cwg.state.Load()&cwgQueued == 0 {
+		return 0
+	}
+	return cwg.waitingSlow()
+}
+
+func (cwg *ControlWaitGroup) waitingSlow() int {
 	cwg.queue.mu.Lock()
 	n := cwg.queue.n
 	cwg.queue.mu.Unlock()
